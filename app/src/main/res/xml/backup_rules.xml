@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Back up preferences (high score, username, id) only; the game data copied
+     into filesDir is regenerated from the APK and is several MB. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+</full-backup-content>

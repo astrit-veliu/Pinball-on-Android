@@ -1,28 +1,36 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# ---------------------------------------------------------------------------
+# Native bridge. The C++ code resolves these classes/methods by NAME and JNI
+# descriptor (FindClass / GetStaticMethodID / RegisterNatives-by-name), so
+# neither shrinking nor renaming may touch them. A missing rule here shows up
+# only in release builds, as a native abort ("NoSuchMethodError").
+# ---------------------------------------------------------------------------
+-keep class com.fexed.spacecadetpinball.JNIEntryPoint { *; }
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# `native` members keep their names (also covered by proguard-android-optimize.txt,
+# repeated here so the contract is explicit for the one class that declares them).
+-keepclasseswithmembers class com.fexed.spacecadetpinball.MainActivity {
+    native <methods>;
+}
+# Called reflectively-by-name from SDLActivity's loader.
+-keepclassmembers class com.fexed.spacecadetpinball.MainActivity {
+    protected java.lang.String getMainFunction();
+    protected java.lang.String[] getLibraries();
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# SDL's Java glue is called from native by name and signature.
+-keep,includedescriptorclasses class org.libsdl.app.** { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# ---------------------------------------------------------------------------
+# Diagnostics: keep line numbers so Play/Crashlytics stack traces stay readable.
+# ---------------------------------------------------------------------------
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
+# Strip verbose logging from release builds.
 -assumenosideeffects class android.util.Log {
     public static boolean isLoggable(java.lang.String, int);
     public static int v(...);
     public static int d(...);
     public static int i(...);
 }
+# Hilt, Compose, Navigation, Lifecycle and Firebase ship their own consumer rules.

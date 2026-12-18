@@ -3,6 +3,8 @@
 #include "../../../../SpaceCadetPinball/Sound.h"
 #include "../../../../SpaceCadetPinball/pinball.h"
 #include "../../../../SpaceCadetPinball/control.h"
+#include "../../../../SpaceCadetPinball/fullscrn.h"
+#include "../../../../SpaceCadetPinball/options.h"
 #include <jni.h>
 #include <android/log.h>
 
@@ -138,4 +140,16 @@ extern "C"
 JNIEXPORT jboolean JNICALL
 Java_com_fexed_spacecadetpinball_MainActivity_checkCheatsUsed(JNIEnv *env, jobject thiz) {
     return control::check_cheats();
+}
+
+// Read-only accessor for the Android UI: aspect ratio (width / height) of the table as the game
+// scales it. Derived from the table definition, not from the window, so resizing the surface
+// cannot feed back into it. Returns 0 while unknown (options not initialised yet) or when the
+// game stretches instead of scaling uniformly. No game state is modified.
+extern "C"
+JNIEXPORT jfloat JNICALL
+Java_com_fexed_spacecadetpinball_MainActivity_getViewportAspect(JNIEnv *env, jobject thiz) {
+    const resolution_info &table = fullscrn::resolution_array[fullscrn::GetResolution()];
+    if (!options::Options.UniformScaling || table.TableHeight <= 0) return 0.0f;
+    return static_cast<jfloat>(table.TableWidth) / static_cast<jfloat>(table.TableHeight);
 }

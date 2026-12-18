@@ -1,6 +1,7 @@
 package org.libsdl.app;
 
 import android.app.Activity;
+import androidx.activity.ComponentActivity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.UiModeManager;
@@ -61,7 +62,7 @@ import java.util.Locale;
 /**
  SDL Activity
  */
-public class SDLActivity extends Activity implements View.OnSystemUiVisibilityChangeListener {
+public class SDLActivity extends ComponentActivity implements View.OnSystemUiVisibilityChangeListener {
     private static final String TAG = "SDL";
 /*
     // Display InputType.SOURCE/CLASS of events and devices
