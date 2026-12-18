@@ -3,10 +3,7 @@ package com.fexed.spacecadetpinball.ui.leaderboard
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.fexed.spacecadetpinball.domain.model.LeaderboardEntry
-import com.fexed.spacecadetpinball.domain.repository.LeaderboardRepository
-import com.fexed.spacecadetpinball.domain.repository.SettingsRepository
-import com.fexed.spacecadetpinball.ui.leaderboard.model.RankedPlayer
+import com.fexed.spacecadetpinball.domain.usecase.GetRankingUseCase
 import com.fexed.spacecadetpinball.ui.leaderboard.uistate.LeaderboardUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -15,12 +12,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-
 @HiltViewModel
 class LeaderboardViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val repository: LeaderboardRepository,
-    private val settings: SettingsRepository
+    private val getRanking: GetRankingUseCase,
 ) : ViewModel() {
 
     val isCheatBoard: Boolean = savedStateHandle[ARG_CHEAT] ?: false
@@ -30,34 +25,18 @@ class LeaderboardViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            state.value = repository.fetchRanking().fold(
-                onSuccess = ::rank,
+            state.value = getRanking(cheatBoard = isCheatBoard).fold(
+                onSuccess = { ranking ->
+                    LeaderboardUiState.Loaded(
+                        players = ranking.players,
+                        totalPlayers = ranking.totalPlayers,
+                        currentUserRank = ranking.currentUserRank,
+                        currentUserIndex = ranking.currentUserIndex,
+                    )
+                },
                 onFailure = { LeaderboardUiState.Failed(it.message) },
             )
         }
-    }
-
-    private fun rank(entries: List<LeaderboardEntry>): LeaderboardUiState.Loaded {
-        val currentUserId = settings.settings.value.userId
-        val players = entries
-            .map { it to if (isCheatBoard) it.cheatScore else it.normalScore }
-            .filter { (_, score) -> score > 0 }
-            .sortedByDescending { (_, score) -> score }
-            .mapIndexed { index, (entry, score) ->
-                RankedPlayer(
-                    rank = index + 1,
-                    entry = entry,
-                    score = score,
-                    isCurrentUser = entry.uid == currentUserId
-                )
-            }
-        val currentUserIndex = players.indexOfFirst { it.isCurrentUser }.takeIf { it >= 0 }
-        return LeaderboardUiState.Loaded(
-            players = players,
-            totalPlayers = entries.size,
-            currentUserRank = currentUserIndex?.let { players[it].rank },
-            currentUserIndex = currentUserIndex,
-        )
     }
 
     companion object {

@@ -1,4 +1,4 @@
-package com.fexed.spacecadetpinball.domain
+package com.fexed.spacecadetpinball.domain.usecase
 
 import com.fexed.spacecadetpinball.domain.model.ScoreSubmission
 import com.fexed.spacecadetpinball.domain.repository.LeaderboardRepository

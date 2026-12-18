@@ -1,7 +1,7 @@
 package com.fexed.spacecadetpinball
 
 import android.app.Application
-import com.fexed.spacecadetpinball.data.nativebridge.NativeGameSession
+import com.fexed.spacecadetpinball.di.AppStartup
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
@@ -9,10 +9,11 @@ import javax.inject.Inject
 class PinballApp : Application() {
 
     @Inject
-    lateinit var session: NativeGameSession
+    lateinit var startup: AppStartup
 
     override fun onCreate() {
         super.onCreate()
-        session.install()
+        // Native callbacks may arrive as soon as the game thread starts.
+        startup.run()
     }
 }

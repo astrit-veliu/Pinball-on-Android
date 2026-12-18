@@ -18,9 +18,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
-import com.fexed.spacecadetpinball.ui.base.Arcade
-import com.fexed.spacecadetpinball.ui.base.MAX_PERCENT
-import com.fexed.spacecadetpinball.ui.base.VOLUME_SEGMENTS
+import com.fexed.spacecadetpinball.ui.theme.Arcade
 import kotlin.math.roundToInt
 
 @Composable
@@ -68,3 +66,6 @@ fun ArcadeVolumeBar(
         }
     }
 }
+
+private const val VOLUME_SEGMENTS = 20
+private const val MAX_PERCENT = 100

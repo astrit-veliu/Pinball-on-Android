@@ -16,9 +16,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.fexed.spacecadetpinball.BuildConfig
 import com.fexed.spacecadetpinball.R
-import com.fexed.spacecadetpinball.ui.base.Arcade
+import com.fexed.spacecadetpinball.domain.model.UpdateStatus
 import com.fexed.spacecadetpinball.ui.base.ArcadeScreen
 import com.fexed.spacecadetpinball.ui.base.composable.ArcadeButton
 import com.fexed.spacecadetpinball.ui.base.composable.ArcadeCard
@@ -29,8 +28,7 @@ import com.fexed.spacecadetpinball.ui.base.composable.ArcadeVolumeBar
 import com.fexed.spacecadetpinball.ui.settings.SettingsConstants.HIGH_SCORE_DIGITS
 import com.fexed.spacecadetpinball.ui.settings.composable.ToggleRow
 import com.fexed.spacecadetpinball.ui.settings.model.Cheat
-import com.fexed.spacecadetpinball.ui.settings.model.UpdateState
-
+import com.fexed.spacecadetpinball.ui.theme.Arcade
 
 @Composable
 fun SettingsScreen(
@@ -40,6 +38,7 @@ fun SettingsScreen(
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val update by viewModel.update.collectAsStateWithLifecycle()
+    val appInfo = viewModel.appInfo
     val uriHandler = LocalUriHandler.current
 
     ArcadeScreen(title = stringResource(R.string.Settings), onBack = onClose) {
@@ -133,24 +132,24 @@ fun SettingsScreen(
 
         ArcadeCard(heading = stringResource(R.string.infos), accent = Arcade.Cyan) {
             ArcadeRow(label = stringResource(R.string.current_ver)) {
-                ArcadeText(text = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", color = Arcade.Cyan, size = 14.sp, bold = true)
+                ArcadeText(text = "${appInfo.versionName} (${appInfo.versionCode})", color = Arcade.Cyan, size = 14.sp, bold = true)
             }
             ArcadeButton(
                 text = when (val state = update) {
-                    is UpdateState.Available -> stringResource(R.string.newversdl, state.tag)
-                    UpdateState.UpToDate -> stringResource(R.string.nonewvers)
-                    UpdateState.Unknown -> stringResource(R.string.goto_github)
+                    is UpdateStatus.Available -> stringResource(R.string.newversdl, state.tag)
+                    UpdateStatus.UpToDate -> stringResource(R.string.nonewvers)
+                    UpdateStatus.Unknown -> stringResource(R.string.goto_github)
                 },
                 onClick = {
-                    val target = (update as? UpdateState.Available)?.downloadUrl ?: BuildConfig.RELEASES_PAGE_URL
+                    val target = (update as? UpdateStatus.Available)?.downloadUrl ?: appInfo.releasesPageUrl
                     uriHandler.openUri(target)
                 },
                 modifier = Modifier.fillMaxWidth(),
-                accent = if (update is UpdateState.Available) Arcade.Green else Arcade.Cyan,
+                accent = if (update is UpdateStatus.Available) Arcade.Green else Arcade.Cyan,
             )
             ArcadeButton(
                 text = stringResource(R.string.goto_googleplay),
-                onClick = { uriHandler.openUri(BuildConfig.DEVELOPER_PAGE_URL) },
+                onClick = { uriHandler.openUri(appInfo.developerPageUrl) },
                 modifier = Modifier.fillMaxWidth(),
                 accent = Arcade.Magenta,
             )

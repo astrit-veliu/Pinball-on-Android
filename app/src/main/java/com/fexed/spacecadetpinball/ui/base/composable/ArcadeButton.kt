@@ -22,7 +22,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.fexed.spacecadetpinball.ui.base.Arcade
+import com.fexed.spacecadetpinball.ui.theme.Arcade
 
 @Composable
 fun ArcadeButton(

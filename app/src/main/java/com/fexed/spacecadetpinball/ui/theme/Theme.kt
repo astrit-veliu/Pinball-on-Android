@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import com.fexed.spacecadetpinball.R
-import com.fexed.spacecadetpinball.ui.base.Arcade
+import com.fexed.spacecadetpinball.ui.theme.Arcade
 
 val BauhausFontFamily = FontFamily(Font(resId = R.font.bauhauscheavy))
 

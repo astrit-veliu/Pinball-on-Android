@@ -32,13 +32,13 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fexed.spacecadetpinball.R
-import com.fexed.spacecadetpinball.ui.base.Arcade
-import com.fexed.spacecadetpinball.ui.base.ArcadeMono
+import com.fexed.spacecadetpinball.domain.model.RankedPlayer
 import com.fexed.spacecadetpinball.ui.base.ArcadeScreen
 import com.fexed.spacecadetpinball.ui.base.composable.ArcadeButton
 import com.fexed.spacecadetpinball.ui.base.composable.ArcadeText
-import com.fexed.spacecadetpinball.ui.leaderboard.model.RankedPlayer
 import com.fexed.spacecadetpinball.ui.leaderboard.uistate.LeaderboardUiState
+import com.fexed.spacecadetpinball.ui.theme.Arcade
+import com.fexed.spacecadetpinball.ui.theme.ArcadeMono
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.delay

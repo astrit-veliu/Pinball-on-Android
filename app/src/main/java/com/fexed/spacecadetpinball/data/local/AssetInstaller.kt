@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.AssetManager
 import android.util.Log
 import com.fexed.spacecadetpinball.BuildConfig
+import com.fexed.spacecadetpinball.domain.contract.GameAssets
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import javax.inject.Inject
@@ -18,8 +19,8 @@ import javax.inject.Singleton
 @Singleton
 class AssetInstaller @Inject constructor(
     @ApplicationContext private val context: Context,
-) {
-    fun install(): Result<Unit> = runCatching {
+) : GameAssets {
+    override fun ensureInstalled(): Result<Unit> = runCatching {
         val targetDir = context.filesDir
         val marker = File(targetDir, INSTALLED_VERSION_FILE)
         if (marker.takeIf { it.exists() }?.readText() == BuildConfig.VERSION_CODE.toString()) return@runCatching

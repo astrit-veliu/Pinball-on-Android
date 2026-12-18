@@ -15,14 +15,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.fexed.spacecadetpinball.ui.game.CabinetMetrics
-import com.fexed.spacecadetpinball.ui.game.ChasePattern
-import com.fexed.spacecadetpinball.ui.game.LED_CHASE_LENGTH
-import com.fexed.spacecadetpinball.ui.game.LED_CHASE_PERIOD
-import com.fexed.spacecadetpinball.ui.game.LED_STEP_MS
-import com.fexed.spacecadetpinball.ui.game.LedOff
-import com.fexed.spacecadetpinball.ui.game.LedRadius
-import com.fexed.spacecadetpinball.ui.game.LedSpacing
-import com.fexed.spacecadetpinball.ui.game.forEachPointOnRing
+import com.fexed.spacecadetpinball.ui.game.draw.ChasePattern
+import com.fexed.spacecadetpinball.ui.game.draw.LED_CHASE_LENGTH
+import com.fexed.spacecadetpinball.ui.game.draw.LED_CHASE_PERIOD
+import com.fexed.spacecadetpinball.ui.game.draw.LED_STEP_MS
+import com.fexed.spacecadetpinball.ui.game.draw.LedOff
+import com.fexed.spacecadetpinball.ui.game.draw.LedRadius
+import com.fexed.spacecadetpinball.ui.game.draw.LedSpacing
+import com.fexed.spacecadetpinball.ui.game.draw.forEachPointOnRing
 import kotlinx.coroutines.delay
 
 @Composable

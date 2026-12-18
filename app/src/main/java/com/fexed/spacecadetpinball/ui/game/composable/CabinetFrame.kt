@@ -4,8 +4,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.fexed.spacecadetpinball.ui.game.draw.cabinetBackground
 import com.fexed.spacecadetpinball.ui.game.model.CabinetLayout
-import com.fexed.spacecadetpinball.ui.util.cabinetBackground
 
 @Composable
 internal fun CabinetFrame(layout: CabinetLayout, animateLights: Boolean, modifier: Modifier = Modifier) {

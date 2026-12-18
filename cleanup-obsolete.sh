@@ -1,19 +1,20 @@
 #!/usr/bin/env sh
-# Run once from the project root AFTER copying this zip's contents over the project.
-# Removes files replaced by the Kotlin/Compose rewrite (they would break the build or bloat the APK).
+# Run once from the app/ module folder AFTER unzipping over it.
+# Removes files that were moved or replaced; leaving them would cause "redeclaration" errors.
 set -e
-rm -f settings.gradle build.gradle app/build.gradle
-J=app/src/main/java/com/fexed/spacecadetpinball
-rm -f $J/GameState.java $J/HighScoreHandler.java $J/JNIEntryPoint.java $J/LeaderboardActivity.java \
-      $J/LeaderboardAdapter.java $J/LeaderboardElement.java $J/MainActivity.java $J/PrefsHelper.java \
-      $J/Settings.java $J/StateHelper.java
-R=app/src/main/res
-rm -f $R/layout/activity_main.xml $R/layout/activity_settings.xml $R/layout/activity_leaderboard.xml \
-      $R/layout/leaderboard_element.xml
-rm -f $R/drawable/border.xml $R/drawable/line.xml $R/drawable/line_drawable.xml \
-      $R/drawable/thumb.xml $R/drawable/thumb_drawable.xml \
-      $R/drawable/chevron_left.xml $R/drawable/chevron_right.xml
-rm -rf $R/drawable-night $R/values-night
-rm -rf app/src/androidTest/java/com/fexed/spacecadetpinball/HighScoreHandlerTest.java
-rmdir $R/layout 2>/dev/null || true
-echo "Done. Now run: ./gradlew wrapper --gradle-version 9.9.4 && ./gradlew assembleDebug"
+rm -f src/main/java/com/fexed/spacecadetpinball/di/AppModule.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/domain/GameKey.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/domain/PostHighScoreUseCase.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/domain/UploadScoreUseCase.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/base/ArcadeKit.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/game/CabinetControls.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/game/PinballFrame.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/game/model/AudioState.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/game/model/PlungerSheet.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/leaderboard/model/RankedPlayer.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/settings/model/UpdateState.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/theme/PinballColors.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/util/DrawExtensions.kt
+rm -f src/main/java/com/fexed/spacecadetpinball/ui/util/ModifierExtensions.kt
+rmdir src/main/java/com/fexed/spacecadetpinball/ui/leaderboard/model src/main/java/com/fexed/spacecadetpinball/ui/settings/model 2>/dev/null || true
+echo "Done. Now: ./gradlew assembleDebug"

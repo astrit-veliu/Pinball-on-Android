@@ -1,6 +1,4 @@
-package com.fexed.spacecadetpinball.ui.leaderboard.model
-
-import com.fexed.spacecadetpinball.domain.model.LeaderboardEntry
+package com.fexed.spacecadetpinball.domain.model
 
 data class RankedPlayer(
     val rank: Int,

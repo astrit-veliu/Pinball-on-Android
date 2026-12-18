@@ -5,39 +5,39 @@ import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.RelativeLayout
 import android.widget.Toast
-import androidx.compose.ui.geometry.Rect
+import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import androidx.activity.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.fexed.spacecadetpinball.data.local.AssetInstaller
-import com.fexed.spacecadetpinball.data.nativebridge.NativeGameSession
+import com.fexed.spacecadetpinball.domain.contract.GameAssets
 import com.fexed.spacecadetpinball.domain.contract.GameHost
+import com.fexed.spacecadetpinball.domain.contract.GameHostBinder
 import com.fexed.spacecadetpinball.ui.game.GameOverlay
 import com.fexed.spacecadetpinball.ui.game.GameViewModel
+import com.fexed.spacecadetpinball.ui.game.host.GameSurfacePlacer
 import com.fexed.spacecadetpinball.ui.settings.SettingsActivity
 import com.fexed.spacecadetpinball.ui.theme.PinballTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.drop
-import android.view.SurfaceView
 import kotlinx.coroutines.launch
 import org.libsdl.app.SDLActivity
-
 
 @AndroidEntryPoint
 class MainActivity : SDLActivity(), GameHost {
 
-    @Inject lateinit var session: NativeGameSession
-    @Inject lateinit var assetInstaller: AssetInstaller
+    @Inject lateinit var hostBinder: GameHostBinder
+    @Inject lateinit var gameAssets: GameAssets
 
     private val viewModel: GameViewModel by viewModels()
+
+    /** Sizes the SDL surface to the playfield the cabinet reserves. */
+    private val surfacePlacer by lazy { GameSurfacePlacer(container = mLayout) }
     private var gameStarted = false
 
     private external fun initNative(dataPath: String)
@@ -55,14 +55,14 @@ class MainActivity : SDLActivity(), GameHost {
 
         if (mBrokenLibraries) return
 
-        if (assetInstaller.install().isFailure) {
+        if (gameAssets.ensureInstalled().isFailure) {
             Toast.makeText(this, R.string.rankerrortitle, Toast.LENGTH_LONG).show()
             finish()
             return
         }
 
         initNative(filesDir.absolutePath + "/")
-        session.bind(this)
+        hostBinder.bind(this)
         gameStarted = true
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -102,7 +102,7 @@ class MainActivity : SDLActivity(), GameHost {
     }
 
     override fun onDestroy() {
-        session.unbind(this)
+        hostBinder.unbind(this)
         super.onDestroy()
     }
 
@@ -113,69 +113,11 @@ class MainActivity : SDLActivity(), GameHost {
                 GameOverlay(
                     viewModel = viewModel,
                     onOpenSettings = { startActivity(Intent(this@MainActivity, SettingsActivity::class.java)) },
-                    onPlayfieldChanged = ::placeSurface,
+                    onPlayfieldChanged = surfacePlacer::place,
                 )
             }
         }
     }
-
-
-    private fun placeSurface(playfield: Rect) {
-        // SDL adds its rendering surface as the first child of mLayout.
-        // Access it through ViewGroup to avoid referencing package-private SDLSurface.
-        val surface = mLayout?.getChildAt(0) as? SurfaceView ?: return
-
-        val width = if (playfield.isEmpty) {
-            ViewGroup.LayoutParams.MATCH_PARENT
-        } else {
-            playfield.width.roundToInt()
-        }
-
-        val height = if (playfield.isEmpty) {
-            ViewGroup.LayoutParams.MATCH_PARENT
-        } else {
-            playfield.height.roundToInt()
-        }
-
-        val left = if (playfield.isEmpty) 0 else playfield.left.roundToInt()
-        val top = if (playfield.isEmpty) 0 else playfield.top.roundToInt()
-
-        val current = surface.layoutParams as? RelativeLayout.LayoutParams
-
-        if (
-            current != null &&
-            current.width == width &&
-            current.height == height &&
-            current.leftMargin == left &&
-            current.topMargin == top
-        ) {
-            return
-        }
-
-        surface.layoutParams = RelativeLayout.LayoutParams(width, height).apply {
-            leftMargin = left
-            topMargin = top
-        }
-    }
-
-/*    private fun placeSurface(playfield: Rect) {
-        val surface = mSurface ?: return
-        val width = if (playfield.isEmpty) ViewGroup.LayoutParams.MATCH_PARENT else playfield.width.roundToInt()
-        val height = if (playfield.isEmpty) ViewGroup.LayoutParams.MATCH_PARENT else playfield.height.roundToInt()
-        val left = if (playfield.isEmpty) 0 else playfield.left.roundToInt()
-        val top = if (playfield.isEmpty) 0 else playfield.top.roundToInt()
-
-        val current = surface.layoutParams as? RelativeLayout.LayoutParams
-        if (current != null && current.width == width && current.height == height &&
-            current.leftMargin == left && current.topMargin == top
-        ) {
-            return
-        }
-        surface.layoutParams = RelativeLayout.LayoutParams(width, height).apply {
-            leftMargin = left
-            topMargin = top
-        }
-    }*/
 
     private fun hideSystemBars() {
         WindowInsetsControllerCompat(window, window.decorView).apply {

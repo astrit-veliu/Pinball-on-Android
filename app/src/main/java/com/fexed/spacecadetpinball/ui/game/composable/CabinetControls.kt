@@ -1,4 +1,4 @@
-package com.fexed.spacecadetpinball.ui.game
+package com.fexed.spacecadetpinball.ui.game.composable
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
@@ -32,12 +32,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.fexed.spacecadetpinball.domain.GameKey
-import com.fexed.spacecadetpinball.ui.game.model.Arrow
-import com.fexed.spacecadetpinball.ui.base.Arcade
+import com.fexed.spacecadetpinball.domain.model.GameKey
 import com.fexed.spacecadetpinball.ui.base.composable.ArcadeText
-import com.fexed.spacecadetpinball.ui.util.holdKey
-
+import com.fexed.spacecadetpinball.ui.game.model.Arrow
+import com.fexed.spacecadetpinball.ui.game.model.CabinetActions
+import com.fexed.spacecadetpinball.ui.theme.Arcade
 
 @Composable
 internal fun DomeButton(
@@ -103,7 +102,7 @@ internal fun DomeButton(
 @Composable
 internal fun KeyDome(
     key: GameKey,
-    viewModel: GameViewModel,
+    actions: CabinetActions,
     color: Color,
     size: Dp,
     modifier: Modifier = Modifier,
@@ -121,7 +120,7 @@ internal fun KeyDome(
         glowing = glowing,
         label = label,
         font = font,
-        modifier = modifier.holdKey(key = key, viewModel = viewModel) {
+        modifier = modifier.holdKey(key = key, actions = actions) {
             held = it
             onHeldChange(it)
         },
@@ -167,7 +166,7 @@ internal fun SquareFace(
 internal fun NudgeKey(
     key: GameKey,
     arrow: Arrow,
-    viewModel: GameViewModel,
+    actions: CabinetActions,
     edge: Dp,
     modifier: Modifier = Modifier,
 ) {
@@ -176,7 +175,7 @@ internal fun NudgeKey(
         color = Arcade.Amber,
         pressed = held,
         edge = edge,
-        modifier = modifier.holdKey(key = key, viewModel = viewModel) { held = it },
+        modifier = modifier.holdKey(key = key, actions = actions) { held = it },
     ) {
         Canvas(modifier = Modifier.size(edge * 0.34f)) {
             val shape = Path().apply {

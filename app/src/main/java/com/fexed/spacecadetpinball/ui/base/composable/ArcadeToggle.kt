@@ -14,7 +14,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.fexed.spacecadetpinball.ui.base.Arcade
+import com.fexed.spacecadetpinball.ui.theme.Arcade
 
 @Composable
 fun ArcadeToggle(

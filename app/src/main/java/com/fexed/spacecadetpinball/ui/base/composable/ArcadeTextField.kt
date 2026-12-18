@@ -16,8 +16,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.fexed.spacecadetpinball.ui.base.Arcade
-import com.fexed.spacecadetpinball.ui.base.ArcadeMono
+import com.fexed.spacecadetpinball.ui.theme.Arcade
+import com.fexed.spacecadetpinball.ui.theme.ArcadeMono
 
 @Composable
 fun ArcadeTextField(

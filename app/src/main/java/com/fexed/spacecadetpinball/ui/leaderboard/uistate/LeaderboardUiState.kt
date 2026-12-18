@@ -1,7 +1,6 @@
 package com.fexed.spacecadetpinball.ui.leaderboard.uistate
 
-import com.fexed.spacecadetpinball.ui.leaderboard.model.RankedPlayer
-
+import com.fexed.spacecadetpinball.domain.model.RankedPlayer
 
 sealed interface LeaderboardUiState {
     data object Loading : LeaderboardUiState

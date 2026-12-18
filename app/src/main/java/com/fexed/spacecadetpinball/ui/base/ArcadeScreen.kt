@@ -23,29 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fexed.spacecadetpinball.ui.base.composable.ArcadeBackButton
 import com.fexed.spacecadetpinball.ui.base.composable.ArcadeText
+import com.fexed.spacecadetpinball.ui.theme.Arcade
 import com.fexed.spacecadetpinball.ui.theme.BauhausFontFamily
-import com.fexed.spacecadetpinball.ui.util.arcadeBackdrop
-
-object Arcade {
-    val Void = Color(0xFF07060F)
-    val Cabinet = Color(0xFF110E26)
-    val Panel = Color(0xFF171332)
-    val PanelEdge = Color(0xFF2E2860)
-    val Cyan = Color(0xFF00E5FF)
-    val Magenta = Color(0xFFFF2BD6)
-    val Amber = Color(0xFFFFB300)
-    val Green = Color(0xFF39FF14)
-    val Red = Color(0xFFFF3355)
-    val Text = Color(0xFFE8E6FF)
-    val TextDim = Color(0xFF8C86C8)
-}
-
-const val VOLUME_SEGMENTS = 20
-const val MAX_PERCENT = 100
-
-val ArcadeMono: FontFamily = FontFamily.Monospace
-
-val PanelShape = RoundedCornerShape(10.dp)
 
 @Composable
 fun ArcadeScreen(

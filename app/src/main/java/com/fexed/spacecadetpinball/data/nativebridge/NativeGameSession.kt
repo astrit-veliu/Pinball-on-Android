@@ -1,49 +1,35 @@
 package com.fexed.spacecadetpinball.data.nativebridge
 
-import android.content.Context
 import android.util.Log
-import com.fexed.spacecadetpinball.R
-import com.fexed.spacecadetpinball.di.ApplicationScope
-import com.fexed.spacecadetpinball.domain.PostHighScoreUseCase
-import com.fexed.spacecadetpinball.domain.UploadScoreUseCase
-import com.fexed.spacecadetpinball.domain.contract.Analytics
-import com.fexed.spacecadetpinball.domain.contract.GameHost
 import com.fexed.spacecadetpinball.domain.contract.GameSession
-import com.fexed.spacecadetpinball.domain.model.AnalyticsEvent
 import com.fexed.spacecadetpinball.domain.model.GameEvent
 import com.fexed.spacecadetpinball.domain.model.GameHud
 import com.fexed.spacecadetpinball.domain.model.GameState
 import com.fexed.spacecadetpinball.domain.model.TextSlot
 import com.fexed.spacecadetpinball.domain.repository.SettingsRepository
+import com.fexed.spacecadetpinball.domain.usecase.PresentHighScoreUseCase
 import com.fexed.spacecadetpinball.domain.util.edit
-import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 
-
+/**
+ * Receives the native game's callbacks (always on the native thread) and turns them into
+ * thread-safe state and events. It makes no business decisions: those live in use cases.
+ */
 @Singleton
 class NativeGameSession @Inject constructor(
-    @ApplicationContext private val context: Context,
+    private val registry: GameHostRegistry,
+    private val textSync: NativeTextSync,
     private val settingsRepository: SettingsRepository,
-    private val postHighScore: PostHighScoreUseCase,
-    private val uploadScore: UploadScoreUseCase,
-    private val analytics: Analytics,
-    @ApplicationScope private val scope: CoroutineScope,
+    private val presentHighScore: PresentHighScoreUseCase,
 ) : GameSession, NativeCallbackHandler {
 
     private val hudState = MutableStateFlow(GameHud())
@@ -52,60 +38,41 @@ class NativeGameSession @Inject constructor(
     private val eventFlow = MutableSharedFlow<GameEvent>(extraBufferCapacity = EVENT_BUFFER)
     private val gameCount = AtomicInteger()
 
-    @Volatile
-    private var host: GameHost? = null
-
     override val hud: StateFlow<GameHud> = hudState.asStateFlow()
     override val ready: StateFlow<Boolean> = readyState.asStateFlow()
     override val viewportAspect: StateFlow<Float?> = aspectState.asStateFlow()
     override val events: SharedFlow<GameEvent> = eventFlow.asSharedFlow()
     override val gamesInSession: Int get() = gameCount.get()
 
-    fun install() {
-        NativeCallbacks.handler = this
-        scope.launch(Dispatchers.Main.immediate) {
-            combine(
-                settingsRepository.settings.map { it.volume }.distinctUntilChanged(),
-                readyState,
-            ) { volume, isReady -> volume.takeIf { isReady } }
-                .filterNotNull()
-                .collect { volume -> runCatching { host?.applyVolume(volume) } }
+    init {
+        // A newly attached host means a new native game: forget the previous one's state.
+        registry.doOnBind {
+            readyState.value = false
+            hudState.value = GameHud()
         }
     }
 
-    fun bind(host: GameHost) {
-        this.host = host
-        readyState.value = false
-        hudState.value = GameHud()
-    }
-
-    fun unbind(host: GameHost) {
-        if (this.host === host) this.host = null
-    }
-
     override fun syncWithNative() {
-        val activeHost = host ?: return
+        val host = registry.host ?: return
         runCatching {
-            val cheats = activeHost.readCheatsUsed()
+            val cheats = host.readCheatsUsed()
             settingsRepository.edit { it.copy(cheatsUsed = cheats) }
-            aspectState.value = activeHost.readViewportAspect().takeIf { it > 0f }
+            aspectState.value = host.readViewportAspect().takeIf { it > 0f }
         }.onFailure { Log.w(TAG, "Unable to read native state", it) }
     }
 
     override fun onStateChanged(state: Int) {
-        host?.let { activeHost ->
-            val settings = settingsRepository.settings.value
-            activeHost.applyVolume(settings.volume)
-            pushTranslations(activeHost)
-            activeHost.applyString(id = PLAYER_NAME_STRING_ID, text = settings.playerName)
+        registry.host?.let { host ->
+            host.applyVolume(settingsRepository.settings.value.volume)
+            textSync.push(host)
         }
         when (state) {
             GameState.RUNNING -> {
                 gameCount.incrementAndGet()
-                analytics.log(AnalyticsEvent.LevelStart)
+                publish(GameEvent.LevelStarted)
                 syncWithNative()
             }
-            GameState.FINISHED -> analytics.log(AnalyticsEvent.LevelEnd)
+            GameState.FINISHED -> publish(GameEvent.LevelFinished)
         }
     }
 
@@ -113,17 +80,7 @@ class NativeGameSession @Inject constructor(
         hudState.update { it.copy(ballInPlunger = inPlunger) }
     }
 
-    override fun onHighScorePresented(score: Int) {
-        val personalBest = postHighScore(score)
-        eventFlow.tryEmit(GameEvent.HighScorePresented(score = score, isPersonalBest = personalBest))
-        if (personalBest) analytics.log(AnalyticsEvent.PostScore(score))
-
-        if (settingsRepository.settings.value.highScore > 0) {
-            scope.launch {
-                uploadScore()?.onSuccess { eventFlow.emit(GameEvent.ScoreUploaded(it.username)) }
-            }
-        }
-    }
+    override fun onHighScorePresented(score: Int) = presentHighScore(score, publish = ::publish)
 
     override fun onHighScoreRequested(): Int = settingsRepository.settings.value.highScore
 
@@ -148,25 +105,19 @@ class NativeGameSession @Inject constructor(
 
     override fun onCheatsUsed() {
         settingsRepository.edit { it.copy(cheatsUsed = true) }
-        analytics.log(AnalyticsEvent.CheatUsed)
+        publish(GameEvent.CheatUsed)
     }
 
     override fun onGameReady() {
         readyState.value = true
     }
 
-    private fun pushTranslations(activeHost: GameHost) {
-        val ids = context.resources.getIntArray(R.array.gametexts_idxs)
-        val texts = context.resources.getStringArray(R.array.gametexts_strings)
-        for ((id, text) in ids.zip(texts)) {
-            activeHost.applyString(id = id, text = text)
-        }
+    private fun publish(event: GameEvent) {
+        eventFlow.tryEmit(event)
     }
 
     private companion object {
         const val TAG = "NativeGameSession"
         const val EVENT_BUFFER = 16
-
-        const val PLAYER_NAME_STRING_ID = 26
     }
 }

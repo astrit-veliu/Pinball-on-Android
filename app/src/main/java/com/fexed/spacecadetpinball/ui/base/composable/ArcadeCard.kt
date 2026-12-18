@@ -11,8 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.fexed.spacecadetpinball.ui.base.Arcade
-import com.fexed.spacecadetpinball.ui.util.arcadePanel
+import com.fexed.spacecadetpinball.ui.base.arcadePanel
+import com.fexed.spacecadetpinball.ui.theme.Arcade
 
 @Composable
 fun ArcadeCard(
