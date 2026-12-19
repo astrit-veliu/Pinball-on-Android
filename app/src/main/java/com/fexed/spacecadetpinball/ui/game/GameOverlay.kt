@@ -27,6 +27,7 @@ import com.fexed.spacecadetpinball.ui.game.composable.SidedCabinet
 import com.fexed.spacecadetpinball.ui.game.composable.StackedCabinet
 import com.fexed.spacecadetpinball.ui.game.composable.holdKey
 import com.fexed.spacecadetpinball.ui.game.model.CabinetLayout
+import com.fexed.spacecadetpinball.ui.game.model.CabinetOptions
 import com.fexed.spacecadetpinball.ui.game.model.CabinetState
 import com.fexed.spacecadetpinball.ui.theme.ArcadeMono
 import com.fexed.spacecadetpinball.ui.theme.BauhausFontFamily
@@ -54,9 +55,18 @@ fun GameOverlay(
 
         val effectiveAspect = aspect
             ?: if (ready && container.height > 0f) container.width / container.height else null
-        val layout = remember(container, effectiveAspect, density) {
-            planCabinet(container = container, aspect = effectiveAspect, density = density)
+        val options = CabinetOptions(showDeck = settings.showControlDeck, showSidePanel = settings.showSidePanel)
+        val layout = remember(container, effectiveAspect, density, options) {
+            planCabinet(container = container, aspect = effectiveAspect, density = density, options = options)
         }
+        // With no plunger button on screen, a touch anywhere must launch the ball instead.
+        val plungerButtonVisible = when (layout) {
+            CabinetLayout.Booting -> false
+            is CabinetLayout.Stacked -> layout.deck != null
+            is CabinetLayout.Sided -> layout.right != null
+            is CabinetLayout.Compact -> true
+        }
+        LaunchedEffect(plungerButtonVisible) { viewModel.setPlungerButtonVisible(plungerButtonVisible) }
         LaunchedEffect(layout.playfield) { currentOnPlayfieldChanged(layout.playfield) }
 
         var leftHeld by remember { mutableStateOf(false) }
@@ -97,7 +107,7 @@ fun GameOverlay(
             )
         }
 
-        CabinetFrame(layout = layout, animateLights = !paused)
+        CabinetFrame(layout = layout, animateLights = !paused, showLedBorder = settings.showLedBorder)
 
         when (layout) {
             CabinetLayout.Booting -> BootScreen(font = state.font)

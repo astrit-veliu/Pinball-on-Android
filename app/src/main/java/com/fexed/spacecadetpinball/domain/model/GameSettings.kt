@@ -16,6 +16,12 @@ data class GameSettings(
     val shouldShowBottomPlunger: Boolean = false,
     val tiltButtons: Boolean = true,
     val customFonts: Boolean = true,
+    /** Bottom control deck of the cabinet (stacked layout). */
+    val showControlDeck: Boolean = true,
+    /** Right control panel of the cabinet (side layout). */
+    val showSidePanel: Boolean = true,
+    /** Moving-dots LED border around the playfield. */
+    val showLedBorder: Boolean = true,
 ) {
     val playerName: String get() = username ?: DEFAULT_PLAYER_NAME
 }

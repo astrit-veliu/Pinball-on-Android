@@ -53,50 +53,52 @@ internal fun StackedCabinet(layout: CabinetLayout.Stacked, state: CabinetState) 
         }
     }
 
-    PlateBox(rect = layout.deck) {
-        val dome = minOf(maxHeight.value * 0.5f, maxWidth.value * 0.26f, MAX_DOME_DP).dp
-        val plunger = dome * 0.78f
-        val nudge = (dome * 0.52f).coerceAtLeast(40.dp)
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-                .padding(14.dp),
-        ) {
-            LeftFlipper(
-                state = state,
-                size = dome,
-                modifier = Modifier.align(Alignment.BottomStart)
-            )
-            RightFlipper(state = state, size = dome, modifier = Modifier.align(Alignment.BottomEnd))
-            Column(
-                modifier = Modifier.align(Alignment.BottomCenter),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+    layout.deck?.let { deck ->
+        PlateBox(rect = deck) {
+            val dome = minOf(maxHeight.value * 0.5f, maxWidth.value * 0.26f, MAX_DOME_DP).dp
+            val plunger = dome * 0.78f
+            val nudge = (dome * 0.52f).coerceAtLeast(40.dp)
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                    .padding(14.dp),
             ) {
-                if (state.settings.tiltButtons) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        NudgeKey(
-                            key = GameKey.NudgeLeft,
-                            arrow = Arrow.Left,
-                            actions = state.actions,
-                            edge = nudge
-                        )
-                        NudgeKey(
-                            key = GameKey.NudgeUp,
-                            arrow = Arrow.Up,
-                            actions = state.actions,
-                            edge = nudge
-                        )
-                        NudgeKey(
-                            key = GameKey.NudgeRight,
-                            arrow = Arrow.Right,
-                            actions = state.actions,
-                            edge = nudge
-                        )
+                LeftFlipper(
+                    state = state,
+                    size = dome,
+                    modifier = Modifier.align(Alignment.BottomStart)
+                )
+                RightFlipper(state = state, size = dome, modifier = Modifier.align(Alignment.BottomEnd))
+                Column(
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    if (state.settings.tiltButtons) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            NudgeKey(
+                                key = GameKey.NudgeLeft,
+                                arrow = Arrow.Left,
+                                actions = state.actions,
+                                edge = nudge
+                            )
+                            NudgeKey(
+                                key = GameKey.NudgeUp,
+                                arrow = Arrow.Up,
+                                actions = state.actions,
+                                edge = nudge
+                            )
+                            NudgeKey(
+                                key = GameKey.NudgeRight,
+                                arrow = Arrow.Right,
+                                actions = state.actions,
+                                edge = nudge
+                            )
+                        }
                     }
+                    PlungerDome(state = state, size = plunger)
                 }
-                PlungerDome(state = state, size = plunger)
             }
         }
     }

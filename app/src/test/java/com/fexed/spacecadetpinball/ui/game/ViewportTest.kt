@@ -3,6 +3,8 @@ package com.fexed.spacecadetpinball.ui.game
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.Density
+import com.fexed.spacecadetpinball.ui.game.model.CabinetLayout
+import com.fexed.spacecadetpinball.ui.game.model.CabinetOptions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -88,5 +90,40 @@ class ViewportTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun `hiding the deck removes it and keeps the playfield inside the screen`() {
+        val layout = planCabinet(
+            container = Size(400f, 880f),
+            aspect = gameAspect,
+            density = density,
+            options = CabinetOptions(showDeck = false),
+        )
+
+        assertTrue(layout is CabinetLayout.Stacked)
+        assertTrue((layout as CabinetLayout.Stacked).deck == null)
+        assertInside(Size(400f, 880f), layout.playfield)
+    }
+
+    @Test
+    fun `hiding the right panel removes it and gives the game more width`() {
+        val container = Size(915f, 412f)
+        val both = planCabinet(container, gameAspect, density, CabinetOptions())
+        val leftOnly = planCabinet(container, gameAspect, density, CabinetOptions(showSidePanel = false))
+
+        assertTrue(both is CabinetLayout.Sided && leftOnly is CabinetLayout.Sided)
+        assertTrue((leftOnly as CabinetLayout.Sided).right == null)
+        assertInside(container, leftOnly.playfield)
+        assertTrue(leftOnly.playfield.width >= both.playfield.width)
+        assertEquals(gameAspect, leftOnly.playfield.width / leftOnly.playfield.height, 0.01f)
+    }
+
+    @Test
+    fun `a lone left panel keeps room for the system keys`() {
+        val layout = planCabinet(Size(915f, 412f), gameAspect, density, CabinetOptions(showSidePanel = false))
+
+        assertTrue(layout is CabinetLayout.Sided)
+        assertTrue((layout as CabinetLayout.Sided).left.width >= 148f)
     }
 }

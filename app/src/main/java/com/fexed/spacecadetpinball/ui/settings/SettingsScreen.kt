@@ -67,6 +67,9 @@ fun SettingsScreen(
                 viewModel.edit { it.copy(remainingBallsIndicator = enabled) }
             }
             ToggleRow(R.string.fullscreenplunger, settings.fullScreenPlunger, onCheckedChange = viewModel::setFullScreenPlunger)
+            ToggleRow(R.string.showcontroldeck, settings.showControlDeck) { enabled -> viewModel.edit { it.copy(showControlDeck = enabled) } }
+            ToggleRow(R.string.showsidepanel, settings.showSidePanel) { enabled -> viewModel.edit { it.copy(showSidePanel = enabled) } }
+            ToggleRow(R.string.showledborder, settings.showLedBorder) { enabled -> viewModel.edit { it.copy(showLedBorder = enabled) } }
         }
 
         ArcadeCard(accent = Arcade.Green) {

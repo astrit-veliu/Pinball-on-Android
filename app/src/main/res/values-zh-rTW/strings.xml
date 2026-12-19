@@ -50,4 +50,7 @@
     <string name="newvers">新版本 %s 已可從GitHub下載！</string>
     <string name="newversdl">可用的新版本 %s ：點擊這裡下載</string>
     <string name="nonewvers">已經是最新版本</string>
+    <string name="showcontroldeck">底部控制區</string>
+    <string name="showsidepanel">右側面板</string>
+    <string name="showledborder">跳動燈點邊框</string>
 </resources>

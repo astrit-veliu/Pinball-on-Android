@@ -56,4 +56,7 @@
     <string name="fullscreenplunger">Lanciatore a tutto schermo</string>
     <string name="onlyhigherthan">Vengono mostrati solo i giocatori con un punteggio maggiore di 0, cioè %d su un totale di %d giocatori</string>
     <string name="music">Musica</string>
+    <string name="showcontroldeck">Controlli in basso</string>
+    <string name="showsidepanel">Pannello laterale destro</string>
+    <string name="showledborder">Bordo con puntini in movimento</string>
 </resources>

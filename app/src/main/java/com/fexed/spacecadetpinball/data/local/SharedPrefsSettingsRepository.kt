@@ -48,6 +48,9 @@ class SharedPrefsSettingsRepository @Inject constructor(
             shouldShowBottomPlunger = prefs.getBoolean(KEY_SHOW_BOTTOM_PLUNGER, defaults.shouldShowBottomPlunger),
             tiltButtons = prefs.getBoolean(KEY_TILT_BUTTONS, defaults.tiltButtons),
             customFonts = prefs.getBoolean(KEY_CUSTOM_FONTS, defaults.customFonts),
+            showControlDeck = prefs.getBoolean(KEY_SHOW_CONTROL_DECK, defaults.showControlDeck),
+            showSidePanel = prefs.getBoolean(KEY_SHOW_SIDE_PANEL, defaults.showSidePanel),
+            showLedBorder = prefs.getBoolean(KEY_SHOW_LED_BORDER, defaults.showLedBorder),
         )
     }
 
@@ -72,6 +75,9 @@ class SharedPrefsSettingsRepository @Inject constructor(
         }
         if (previous.tiltButtons != next.tiltButtons) putBoolean(KEY_TILT_BUTTONS, next.tiltButtons)
         if (previous.customFonts != next.customFonts) putBoolean(KEY_CUSTOM_FONTS, next.customFonts)
+        if (previous.showControlDeck != next.showControlDeck) putBoolean(KEY_SHOW_CONTROL_DECK, next.showControlDeck)
+        if (previous.showSidePanel != next.showSidePanel) putBoolean(KEY_SHOW_SIDE_PANEL, next.showSidePanel)
+        if (previous.showLedBorder != next.showLedBorder) putBoolean(KEY_SHOW_LED_BORDER, next.showLedBorder)
     }
 
     private companion object {
@@ -87,5 +93,8 @@ class SharedPrefsSettingsRepository @Inject constructor(
         const val KEY_SHOW_BOTTOM_PLUNGER = "shouldshowbottomplunger"
         const val KEY_TILT_BUTTONS = "tiltbuttons"
         const val KEY_CUSTOM_FONTS = "customfonts"
+        const val KEY_SHOW_CONTROL_DECK = "showcontroldeck"
+        const val KEY_SHOW_SIDE_PANEL = "showsidepanel"
+        const val KEY_SHOW_LED_BORDER = "showledborder"
     }
 }

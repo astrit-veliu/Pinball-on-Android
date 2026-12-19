@@ -60,11 +60,17 @@ class GameViewModel @Inject constructor(
     private val messageChannel = Channel<GameMessage>(Channel.BUFFERED)
     val messages: Flow<GameMessage> = messageChannel.receiveAsFlow()
 
-    /** Full-screen plunger touch area: shown while the ball waits in the plunger. */
+    private val plungerButtonVisible = MutableStateFlow(true)
+
+    /**
+     * Full-screen plunger touch area: shown while the ball waits in the plunger, if enabled or if
+     * the cabinet currently has no plunger button to use instead.
+     */
     val plungerOverlayVisible: StateFlow<Boolean> = combine(
         hud.map { it.ballInPlunger },
         settings.map { it.fullScreenPlunger },
-    ) { ballInPlunger, fullScreen -> ballInPlunger && fullScreen }
+        plungerButtonVisible,
+    ) { ballInPlunger, fullScreen, buttonVisible -> ballInPlunger && (fullScreen || !buttonVisible) }
         .distinctUntilChanged()
         .stateIn(scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = false)
 
@@ -88,6 +94,10 @@ class GameViewModel @Inject constructor(
     }
 
     override fun onReplayLongClick() = startNewGame()
+
+    fun setPlungerButtonVisible(visible: Boolean) {
+        plungerButtonVisible.value = visible
+    }
 
     fun onResume() {
         foreground.value = true

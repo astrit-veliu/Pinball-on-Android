@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.fexed.spacecadetpinball.ui.game.model.CabinetLayout
+import com.fexed.spacecadetpinball.ui.game.model.CabinetOptions
 import com.fexed.spacecadetpinball.ui.util.px
 
 
@@ -17,6 +18,9 @@ internal object CabinetMetrics {
     val HeaderExtraMax = 64.dp
     val DeckMin = 150.dp
     val SideMin = 112.dp
+
+    /** A lone left panel also carries the system keys, so it needs more room. */
+    val LeftOnlyMin = 148.dp
     val PlayfieldMin = 120.dp
     const val HeaderFraction = 0.09f
     const val HeaderShareOfSlack = 0.3f
@@ -32,7 +36,12 @@ internal fun fitAspect(maxWidth: Float, maxHeight: Float, aspect: Float): Size? 
     }
 }
 
-internal fun planCabinet(container: Size, aspect: Float?, density: Density): CabinetLayout {
+internal fun planCabinet(
+    container: Size,
+    aspect: Float?,
+    density: Density,
+    options: CabinetOptions = CabinetOptions(),
+): CabinetLayout {
     if (container.width <= 0f || container.height <= 0f || aspect == null || aspect <= 0f) {
         return CabinetLayout.Booting
     }
@@ -47,43 +56,55 @@ internal fun planCabinet(container: Size, aspect: Float?, density: Density): Cab
         val stacked = run {
             val header = (height * CabinetMetrics.HeaderFraction)
                 .coerceIn(CabinetMetrics.HeaderMin.toPx(), CabinetMetrics.HeaderMax.toPx())
+            val bottomReserve = if (options.showDeck) CabinetMetrics.DeckMin.toPx() + bezel else rail + bezel
             val available = fitAspect(
                 maxWidth = width - 2f * (rail + bezel),
-                maxHeight = height - header - CabinetMetrics.DeckMin.toPx() - 2f * bezel,
+                maxHeight = height - header - bezel - bottomReserve,
                 aspect = aspect,
             )?.takeIf { it.width >= minPlayfieldWidth } ?: return@run null
 
-            val slack = height - header - CabinetMetrics.DeckMin.toPx() - 2f * bezel - available.height
-            val headerHeight = header + (slack * CabinetMetrics.HeaderShareOfSlack)
-                .coerceIn(0f, CabinetMetrics.HeaderExtraMax.toPx())
+            val slack = height - header - bezel - bottomReserve - available.height
             val size = Size(available.width.px(), available.height.px())
-            val playfield = Rect(
-                offset = Offset(((width - size.width) / 2f).px(), (headerHeight + bezel).px()),
-                size = size,
-            )
-            CabinetLayout.Stacked(
-                playfield = playfield,
-                header = Rect(0f, 0f, width, playfield.top - bezel),
-                deck = Rect(0f, playfield.bottom + bezel, width, height),
-            )
+            val left = ((width - size.width) / 2f).px()
+            if (options.showDeck) {
+                // Part of the spare height goes to the header (marquee); the deck keeps the rest.
+                val headerHeight = header + (slack * CabinetMetrics.HeaderShareOfSlack)
+                    .coerceIn(0f, CabinetMetrics.HeaderExtraMax.toPx())
+                val playfield = Rect(offset = Offset(left, (headerHeight + bezel).px()), size = size)
+                CabinetLayout.Stacked(
+                    playfield = playfield,
+                    header = Rect(0f, 0f, width, playfield.top - bezel),
+                    deck = Rect(0f, playfield.bottom + bezel, width, height),
+                )
+            } else {
+                // No deck: centre the playfield in the space below the header.
+                val playfield = Rect(offset = Offset(left, (header + bezel + slack / 2f).px()), size = size)
+                CabinetLayout.Stacked(playfield = playfield, header = Rect(0f, 0f, width, header), deck = null)
+            }
         }
 
         val sided = run {
+            val leftMin = if (options.showSidePanel) CabinetMetrics.SideMin else CabinetMetrics.LeftOnlyMin
+            val regionLeft = leftMin.toPx() + bezel
+            val regionRight = width - if (options.showSidePanel) CabinetMetrics.SideMin.toPx() + bezel else rail + bezel
             val available = fitAspect(
-                maxWidth = width - 2f * CabinetMetrics.SideMin.toPx() - 2f * bezel,
+                maxWidth = regionRight - regionLeft,
                 maxHeight = height - 2f * (rail + bezel),
                 aspect = aspect,
             )?.takeIf { it.width >= minPlayfieldWidth } ?: return@run null
 
             val size = Size(available.width.px(), available.height.px())
             val playfield = Rect(
-                offset = Offset(((width - size.width) / 2f).px(), ((height - size.height) / 2f).px()),
+                offset = Offset(
+                    (regionLeft + (regionRight - regionLeft - size.width) / 2f).px(),
+                    ((height - size.height) / 2f).px(),
+                ),
                 size = size,
             )
             CabinetLayout.Sided(
                 playfield = playfield,
                 left = Rect(0f, 0f, playfield.left - bezel, height),
-                right = Rect(playfield.right + bezel, 0f, width, height),
+                right = if (options.showSidePanel) Rect(playfield.right + bezel, 0f, width, height) else null,
             )
         }
 

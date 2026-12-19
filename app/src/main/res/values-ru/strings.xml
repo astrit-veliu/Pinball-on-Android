@@ -51,4 +51,7 @@
     <string name="newvers">Новая версия %s доступна на GitHub!</string>
     <string name="newversdl">Доступна новая версия %s - нажмите сюда для загрузки</string>
     <string name="nonewvers">У вас установлена последняя версия</string>
+    <string name="showcontroldeck">Нижние кнопки управления</string>
+    <string name="showsidepanel">Правая боковая панель</string>
+    <string name="showledborder">Рамка с бегущими огнями</string>
 </resources>
