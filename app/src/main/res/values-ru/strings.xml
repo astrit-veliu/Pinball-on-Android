@@ -53,5 +53,10 @@
     <string name="nonewvers">У вас установлена последняя версия</string>
     <string name="showcontroldeck">Нижние кнопки управления</string>
     <string name="showsidepanel">Правая боковая панель</string>
-    <string name="showledborder">Рамка с бегущими огнями</string>
+    <string name="showledborder">Декоративная рамка</string>
+    <string name="boardonly">Только стол (скрыть панель игры)</string>
+    <string name="stickytopbar">Закреплённая верхняя панель (выкл.: плавающие кнопки)</string>
+    <string name="showscore">Показывать счёт</string>
+    <string name="showballs">Показывать шары</string>
+    <string name="showmission">Показывать текст миссии</string>
 </resources>

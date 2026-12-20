@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,7 +27,6 @@ internal fun SidedCabinet(layout: CabinetLayout.Sided, state: CabinetState) {
     PlateBox(rect = layout.left) {
         val viewMaxWidth = maxWidth
         val dome = minOf(viewMaxWidth.value * 0.62f, maxHeight.value * 0.28f, MAX_DOME_DP).dp
-        // Without a right panel, this panel also hosts the system keys and the third nudge key.
         val alone = layout.right == null
         val smallKey = ((viewMaxWidth - 24.dp - 12.dp) / 3f).coerceIn(32.dp, 44.dp)
         val nudge = if (alone) smallKey else (dome * 0.46f).coerceAtLeast(40.dp)
@@ -44,14 +42,16 @@ internal fun SidedCabinet(layout: CabinetLayout.Sided, state: CabinetState) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                ScoreDisplay(
-                    state = state,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height((viewMaxWidth * 0.62f).coerceIn(84.dp, 150.dp)),
-                    showTexts = true,
-                )
-                if (alone) SystemKeysRow(state = state, edge = smallKey)
+                if (state.settings.stickyTopBar) {
+                    ScoreDisplay(
+                        state = state,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height((viewMaxWidth * 0.62f).coerceIn(84.dp, 150.dp)),
+                        showTexts = true,
+                    )
+                    if (alone) SystemKeysRow(state = state, edge = smallKey)
+                }
             }
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -99,17 +99,19 @@ internal fun SidedCabinet(layout: CabinetLayout.Sided, state: CabinetState) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        ReplayKey(state = state, edge = key)
-                        PauseKey(state = state, edge = key)
-                    }
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        CheatLamp(visible = state.settings.cheatsUsed, edge = key)
-                        SettingsKey(state = state, edge = key)
+                if (state.settings.stickyTopBar) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            ReplayKey(state = state, edge = key)
+                            PauseKey(state = state, edge = key)
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            CheatLamp(visible = state.settings.cheatsUsed, edge = key)
+                            SettingsKey(state = state, edge = key)
+                        }
                     }
                 }
                 PlungerDome(state = state, size = dome * 0.8f)

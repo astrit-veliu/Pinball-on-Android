@@ -52,5 +52,10 @@
     <string name="nonewvers">已經是最新版本</string>
     <string name="showcontroldeck">底部控制區</string>
     <string name="showsidepanel">右側面板</string>
-    <string name="showledborder">跳動燈點邊框</string>
+    <string name="showledborder">裝飾邊框</string>
+    <string name="boardonly">僅顯示球檯（隱藏遊戲面板）</string>
+    <string name="stickytopbar">固定頂部列（關閉：浮動按鈕）</string>
+    <string name="showscore">顯示分數</string>
+    <string name="showballs">顯示球數</string>
+    <string name="showmission">顯示任務文字</string>
 </resources>

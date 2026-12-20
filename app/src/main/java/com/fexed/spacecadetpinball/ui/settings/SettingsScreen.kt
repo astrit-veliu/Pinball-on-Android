@@ -67,9 +67,20 @@ fun SettingsScreen(
                 viewModel.edit { it.copy(remainingBallsIndicator = enabled) }
             }
             ToggleRow(R.string.fullscreenplunger, settings.fullScreenPlunger, onCheckedChange = viewModel::setFullScreenPlunger)
-            ToggleRow(R.string.showcontroldeck, settings.showControlDeck) { enabled -> viewModel.edit { it.copy(showControlDeck = enabled) } }
-            ToggleRow(R.string.showsidepanel, settings.showSidePanel) { enabled -> viewModel.edit { it.copy(showSidePanel = enabled) } }
-            ToggleRow(R.string.showledborder, settings.showLedBorder) { enabled -> viewModel.edit { it.copy(showLedBorder = enabled) } }
+        }
+
+        ArcadeCard(accent = Arcade.Magenta) {
+            ToggleRow(R.string.boardonly, settings.boardOnly, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(boardOnly = enabled) } }
+            ToggleRow(R.string.stickytopbar, settings.stickyTopBar, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(stickyTopBar = enabled) } }
+            ToggleRow(R.string.showcontroldeck, settings.showControlDeck, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(showControlDeck = enabled) } }
+            ToggleRow(R.string.showsidepanel, settings.showSidePanel, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(showSidePanel = enabled) } }
+            ToggleRow(R.string.showledborder, settings.showLedBorder, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(showLedBorder = enabled) } }
+        }
+
+        ArcadeCard(accent = Arcade.Amber) {
+            ToggleRow(R.string.showscore, settings.showScore, accent = Arcade.Amber) { enabled -> viewModel.edit { it.copy(showScore = enabled) } }
+            ToggleRow(R.string.showballs, settings.showBalls, accent = Arcade.Amber) { enabled -> viewModel.edit { it.copy(showBalls = enabled) } }
+            ToggleRow(R.string.showmission, settings.showMission, accent = Arcade.Amber) { enabled -> viewModel.edit { it.copy(showMission = enabled) } }
         }
 
         ArcadeCard(accent = Arcade.Green) {

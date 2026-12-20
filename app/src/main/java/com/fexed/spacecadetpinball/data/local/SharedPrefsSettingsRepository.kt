@@ -51,6 +51,11 @@ class SharedPrefsSettingsRepository @Inject constructor(
             showControlDeck = prefs.getBoolean(KEY_SHOW_CONTROL_DECK, defaults.showControlDeck),
             showSidePanel = prefs.getBoolean(KEY_SHOW_SIDE_PANEL, defaults.showSidePanel),
             showLedBorder = prefs.getBoolean(KEY_SHOW_LED_BORDER, defaults.showLedBorder),
+            boardOnly = prefs.getBoolean(KEY_BOARD_ONLY, defaults.boardOnly),
+            stickyTopBar = prefs.getBoolean(KEY_STICKY_TOP_BAR, defaults.stickyTopBar),
+            showScore = prefs.getBoolean(KEY_SHOW_SCORE, defaults.showScore),
+            showBalls = prefs.getBoolean(KEY_SHOW_BALLS, defaults.showBalls),
+            showMission = prefs.getBoolean(KEY_SHOW_MISSION, defaults.showMission),
         )
     }
 
@@ -78,6 +83,11 @@ class SharedPrefsSettingsRepository @Inject constructor(
         if (previous.showControlDeck != next.showControlDeck) putBoolean(KEY_SHOW_CONTROL_DECK, next.showControlDeck)
         if (previous.showSidePanel != next.showSidePanel) putBoolean(KEY_SHOW_SIDE_PANEL, next.showSidePanel)
         if (previous.showLedBorder != next.showLedBorder) putBoolean(KEY_SHOW_LED_BORDER, next.showLedBorder)
+        if (previous.boardOnly != next.boardOnly) putBoolean(KEY_BOARD_ONLY, next.boardOnly)
+        if (previous.stickyTopBar != next.stickyTopBar) putBoolean(KEY_STICKY_TOP_BAR, next.stickyTopBar)
+        if (previous.showScore != next.showScore) putBoolean(KEY_SHOW_SCORE, next.showScore)
+        if (previous.showBalls != next.showBalls) putBoolean(KEY_SHOW_BALLS, next.showBalls)
+        if (previous.showMission != next.showMission) putBoolean(KEY_SHOW_MISSION, next.showMission)
     }
 
     private companion object {
@@ -96,5 +106,10 @@ class SharedPrefsSettingsRepository @Inject constructor(
         const val KEY_SHOW_CONTROL_DECK = "showcontroldeck"
         const val KEY_SHOW_SIDE_PANEL = "showsidepanel"
         const val KEY_SHOW_LED_BORDER = "showledborder"
+        const val KEY_BOARD_ONLY = "boardonly"
+        const val KEY_STICKY_TOP_BAR = "stickytopbar"
+        const val KEY_SHOW_SCORE = "showscore"
+        const val KEY_SHOW_BALLS = "showballs"
+        const val KEY_SHOW_MISSION = "showmission"
     }
 }

@@ -45,6 +45,7 @@ class MainActivity : SDLActivity(), GameHost {
     private external fun putString(id: Int, text: String)
     private external fun checkCheatsUsed(): Boolean
     private external fun getViewportAspect(): Float
+    private external fun getBoardFraction(): Float
 
     override fun getLibraries(): Array<String> = arrayOf("SDL2", "SpaceCadetPinball")
 
@@ -133,6 +134,8 @@ class MainActivity : SDLActivity(), GameHost {
     override fun readCheatsUsed(): Boolean = checkCheatsUsed()
 
     override fun readViewportAspect(): Float = getViewportAspect()
+
+    override fun readBoardFraction(): Float = getBoardFraction()
 
     override fun applyPaused(paused: Boolean) {
         if (paused) pauseNativeThread() else resumeNativeThread()

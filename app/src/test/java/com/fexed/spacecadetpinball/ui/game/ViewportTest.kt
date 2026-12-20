@@ -126,4 +126,47 @@ class ViewportTest {
         assertTrue(layout is CabinetLayout.Sided)
         assertTrue((layout as CabinetLayout.Sided).left.width >= 148f)
     }
+
+    @Test
+    fun `turning the border off reclaims its room for a bigger playfield`() {
+        val container = Size(500f, 500f)
+        val bare = CabinetOptions(showDeck = false, showSidePanel = false, showBorder = false)
+        val framed = CabinetOptions(showDeck = false, showSidePanel = false)
+
+        val without = planCabinet(container, 0.88f, density, bare)
+        val with = planCabinet(container, 0.88f, density, framed)
+
+        assertInside(container, without.playfield)
+        assertTrue(without.playfield.height > with.playfield.height)
+        assertEquals(0.88f, without.playfield.width / without.playfield.height, 0.01f)
+    }
+
+    @Test
+    fun `floating top bar gives the table the whole height`() {
+        val container = Size(500f, 500f)
+        val sticky = planCabinet(container, 0.88f, density, CabinetOptions(showDeck = false, showSidePanel = false))
+        val floating = planCabinet(
+            container,
+            0.88f,
+            density,
+            CabinetOptions(showDeck = false, showSidePanel = false, showTopBar = false),
+        )
+
+        assertTrue(floating is CabinetLayout.Stacked && (floating as CabinetLayout.Stacked).header == null)
+        assertInside(container, floating.playfield)
+        assertTrue(floating.playfield.height > sticky.playfield.height)
+    }
+
+    @Test
+    fun `floating mode lets a lone left panel stay narrow`() {
+        val layout = planCabinet(
+            Size(915f, 412f),
+            0.88f,
+            density,
+            CabinetOptions(showSidePanel = false, showTopBar = false),
+        )
+
+        assertTrue(layout is CabinetLayout.Sided)
+        assertTrue((layout as CabinetLayout.Sided).left.width >= 112f)
+    }
 }

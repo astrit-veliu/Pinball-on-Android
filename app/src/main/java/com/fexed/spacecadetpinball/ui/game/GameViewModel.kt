@@ -11,6 +11,7 @@ import com.fexed.spacecadetpinball.domain.model.GameEvent
 import com.fexed.spacecadetpinball.domain.model.GameHud
 import com.fexed.spacecadetpinball.domain.model.GameKey
 import com.fexed.spacecadetpinball.domain.model.GameSettings
+import com.fexed.spacecadetpinball.domain.model.GameViewport
 import com.fexed.spacecadetpinball.domain.repository.SettingsRepository
 import com.fexed.spacecadetpinball.domain.usecase.ObserveAudioStateUseCase
 import com.fexed.spacecadetpinball.domain.usecase.StartNewGameUseCase
@@ -49,7 +50,7 @@ class GameViewModel @Inject constructor(
 
     val hud: StateFlow<GameHud> = session.hud
     val settings: StateFlow<GameSettings> = settingsRepository.settings
-    val viewportAspect: StateFlow<Float?> = session.viewportAspect
+    val viewport: StateFlow<GameViewport?> = session.viewport
     val ready: StateFlow<Boolean> = session.ready
 
     private val pausedState = MutableStateFlow(false)

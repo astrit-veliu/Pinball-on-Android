@@ -32,7 +32,9 @@ import com.fexed.spacecadetpinball.ui.theme.ArcadeMono
 
 @Composable
 internal fun ScoreDisplay(state: CabinetState, modifier: Modifier = Modifier, showTexts: Boolean) {
+    if (!state.hasHudText) return
     val hud = state.hud.value
+    val settings = state.settings
     val shape = RoundedCornerShape(8.dp)
     BoxWithConstraints(
         modifier = modifier
@@ -40,7 +42,7 @@ internal fun ScoreDisplay(state: CabinetState, modifier: Modifier = Modifier, sh
             .background(Brush.verticalGradient(listOf(Color(0xFF020208), Color(0xFF0B0A22))))
             .border(width = 2.dp, color = Arcade.PanelEdge, shape = shape),
     ) {
-        val textRows = showTexts && maxHeight > 84.dp
+        val textRows = showTexts && settings.showMission && maxHeight > 84.dp
         val scoreSize = minOf(
             (maxWidth.value - 16f) / (SCORE_DIGITS * MONO_CHAR_WIDTH),
             maxHeight.value * if (textRows) 0.30f else 0.52f,
@@ -71,7 +73,7 @@ internal fun ScoreDisplay(state: CabinetState, modifier: Modifier = Modifier, sh
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            androidx.compose.material3.Text(
+            if (settings.showScore) androidx.compose.material3.Text(
                 text = score,
                 maxLines = 1,
                 softWrap = false,
@@ -85,7 +87,7 @@ internal fun ScoreDisplay(state: CabinetState, modifier: Modifier = Modifier, sh
                     )
                 ),
             )
-            ArcadeText(
+            if (settings.showBalls) ArcadeText(
                 text = balls,
                 color = Arcade.Amber,
                 size = 12.sp,
@@ -115,3 +117,7 @@ internal fun ScoreDisplay(state: CabinetState, modifier: Modifier = Modifier, sh
 
 private const val SCORE_DIGITS = 9
 private const val MONO_CHAR_WIDTH = 0.62f
+
+/** True when at least one of score, balls or mission is enabled in settings. */
+internal val CabinetState.hasHudText: Boolean
+    get() = settings.showScore || settings.showBalls || settings.showMission

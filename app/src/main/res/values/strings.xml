@@ -57,5 +57,10 @@
     <string name="music">Music</string>
     <string name="showcontroldeck">Bottom controls</string>
     <string name="showsidepanel">Right side panel</string>
-    <string name="showledborder">Moving-dots border</string>
+    <string name="showledborder">Decorative border</string>
+    <string name="boardonly">Table only (hide game panel)</string>
+    <string name="stickytopbar">Sticky top bar (off: floating buttons)</string>
+    <string name="showscore">Show score</string>
+    <string name="showballs">Show balls</string>
+    <string name="showmission">Show mission text</string>
 </resources>

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,9 +18,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.fexed.spacecadetpinball.domain.model.GameKey
+import com.fexed.spacecadetpinball.domain.model.GameViewport
 import com.fexed.spacecadetpinball.ui.game.composable.BootScreen
 import com.fexed.spacecadetpinball.ui.game.composable.CabinetFrame
 import com.fexed.spacecadetpinball.ui.game.composable.CompactCabinet
+import com.fexed.spacecadetpinball.ui.game.composable.FloatingHud
 import com.fexed.spacecadetpinball.ui.game.composable.GameMessages
 import com.fexed.spacecadetpinball.ui.game.composable.SidedCabinet
 import com.fexed.spacecadetpinball.ui.game.composable.StackedCabinet
@@ -36,10 +37,10 @@ import com.fexed.spacecadetpinball.ui.theme.BauhausFontFamily
 fun GameOverlay(
     viewModel: GameViewModel,
     onOpenSettings: () -> Unit,
-    onPlayfieldChanged: (Rect) -> Unit,
+    onPlayfieldChanged: (playfield: Rect, boardFraction: Float) -> Unit,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    val aspect by viewModel.viewportAspect.collectAsStateWithLifecycle()
+    val viewport by viewModel.viewport.collectAsStateWithLifecycle()
     val ready by viewModel.ready.collectAsStateWithLifecycle()
     val paused by viewModel.paused.collectAsStateWithLifecycle()
     val plungerOverlayVisible by viewModel.plungerOverlayVisible.collectAsStateWithLifecycle()
@@ -53,21 +54,46 @@ fun GameOverlay(
         val container =
             Size(width = constraints.maxWidth.toFloat(), height = constraints.maxHeight.toFloat())
 
-        val effectiveAspect = aspect
-            ?: if (ready && container.height > 0f) container.width / container.height else null
-        val options = CabinetOptions(showDeck = settings.showControlDeck, showSidePanel = settings.showSidePanel)
-        val layout = remember(container, effectiveAspect, density, options) {
-            planCabinet(container = container, aspect = effectiveAspect, density = density, options = options)
+        val effectiveViewport = viewport
+            ?: if (ready && container.height > 0f) {
+                GameViewport(tableAspect = container.width / container.height, boardFraction = 1f)
+            } else {
+                null
+            }
+
+        val shownViewport =
+            effectiveViewport?.let { if (settings.boardOnly) it else it.copy(boardFraction = 1f) }
+        val boardAspect = shownViewport?.boardAspect
+        val boardFraction = shownViewport?.boardFraction ?: 1f
+        val options = CabinetOptions(
+            showDeck = settings.showControlDeck,
+            showSidePanel = settings.showSidePanel,
+            showBorder = settings.showLedBorder,
+            showTopBar = settings.stickyTopBar,
+        )
+        val layout = remember(container, boardAspect, density, options) {
+            planCabinet(
+                container = container,
+                aspect = boardAspect,
+                density = density,
+                options = options
+            )
         }
-        // With no plunger button on screen, a touch anywhere must launch the ball instead.
         val plungerButtonVisible = when (layout) {
             CabinetLayout.Booting -> false
             is CabinetLayout.Stacked -> layout.deck != null
             is CabinetLayout.Sided -> layout.right != null
             is CabinetLayout.Compact -> true
         }
-        LaunchedEffect(plungerButtonVisible) { viewModel.setPlungerButtonVisible(plungerButtonVisible) }
-        LaunchedEffect(layout.playfield) { currentOnPlayfieldChanged(layout.playfield) }
+        LaunchedEffect(plungerButtonVisible) {
+            viewModel.setPlungerButtonVisible(
+                plungerButtonVisible
+            )
+        }
+        LaunchedEffect(
+            layout.playfield,
+            boardFraction
+        ) { currentOnPlayfieldChanged(layout.playfield, boardFraction) }
 
         var leftHeld by remember { mutableStateOf(false) }
         var rightHeld by remember { mutableStateOf(false) }
@@ -107,13 +133,17 @@ fun GameOverlay(
             )
         }
 
-        CabinetFrame(layout = layout, animateLights = !paused, showLedBorder = settings.showLedBorder)
+        CabinetFrame(layout = layout, animateLights = !paused, showBorder = settings.showLedBorder)
 
         when (layout) {
             CabinetLayout.Booting -> BootScreen(font = state.font)
             is CabinetLayout.Stacked -> StackedCabinet(layout = layout, state = state)
             is CabinetLayout.Sided -> SidedCabinet(layout = layout, state = state)
             is CabinetLayout.Compact -> CompactCabinet(state = state)
+        }
+
+        if (!settings.stickyTopBar && (layout is CabinetLayout.Stacked || layout is CabinetLayout.Sided)) {
+            FloatingHud(playfield = layout.playfield, state = state)
         }
     }
 }

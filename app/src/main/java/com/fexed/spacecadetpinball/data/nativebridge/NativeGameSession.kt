@@ -5,6 +5,7 @@ import com.fexed.spacecadetpinball.domain.contract.GameSession
 import com.fexed.spacecadetpinball.domain.model.GameEvent
 import com.fexed.spacecadetpinball.domain.model.GameHud
 import com.fexed.spacecadetpinball.domain.model.GameState
+import com.fexed.spacecadetpinball.domain.model.GameViewport
 import com.fexed.spacecadetpinball.domain.model.TextSlot
 import com.fexed.spacecadetpinball.domain.repository.SettingsRepository
 import com.fexed.spacecadetpinball.domain.usecase.PresentHighScoreUseCase
@@ -34,13 +35,13 @@ class NativeGameSession @Inject constructor(
 
     private val hudState = MutableStateFlow(GameHud())
     private val readyState = MutableStateFlow(false)
-    private val aspectState = MutableStateFlow<Float?>(null)
+    private val viewportState = MutableStateFlow<GameViewport?>(null)
     private val eventFlow = MutableSharedFlow<GameEvent>(extraBufferCapacity = EVENT_BUFFER)
     private val gameCount = AtomicInteger()
 
     override val hud: StateFlow<GameHud> = hudState.asStateFlow()
     override val ready: StateFlow<Boolean> = readyState.asStateFlow()
-    override val viewportAspect: StateFlow<Float?> = aspectState.asStateFlow()
+    override val viewport: StateFlow<GameViewport?> = viewportState.asStateFlow()
     override val events: SharedFlow<GameEvent> = eventFlow.asSharedFlow()
     override val gamesInSession: Int get() = gameCount.get()
 
@@ -57,7 +58,13 @@ class NativeGameSession @Inject constructor(
         runCatching {
             val cheats = host.readCheatsUsed()
             settingsRepository.edit { it.copy(cheatsUsed = cheats) }
-            aspectState.value = host.readViewportAspect().takeIf { it > 0f }
+            val tableAspect = host.readViewportAspect()
+            val boardFraction = host.readBoardFraction()
+            viewportState.value = if (tableAspect > 0f && boardFraction > 0f) {
+                GameViewport(tableAspect = tableAspect, boardFraction = boardFraction)
+            } else {
+                null
+            }
         }.onFailure { Log.w(TAG, "Unable to read native state", it) }
     }
 

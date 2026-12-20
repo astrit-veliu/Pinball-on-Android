@@ -58,5 +58,10 @@
     <string name="music">Musica</string>
     <string name="showcontroldeck">Controlli in basso</string>
     <string name="showsidepanel">Pannello laterale destro</string>
-    <string name="showledborder">Bordo con puntini in movimento</string>
+    <string name="showledborder">Bordo decorativo</string>
+    <string name="boardonly">Solo tavolo (nascondi pannello di gioco)</string>
+    <string name="stickytopbar">Barra superiore fissa (off: pulsanti flottanti)</string>
+    <string name="showscore">Mostra punteggio</string>
+    <string name="showballs">Mostra palline</string>
+    <string name="showmission">Mostra testo missione</string>
 </resources>

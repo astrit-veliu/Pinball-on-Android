@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -24,35 +25,40 @@ import com.fexed.spacecadetpinball.ui.game.model.CabinetState
 
 @Composable
 internal fun StackedCabinet(layout: CabinetLayout.Stacked, state: CabinetState) {
-    PlateBox(rect = layout.header) {
-        val key = (maxHeight * 0.5f).coerceIn(36.dp, 52.dp)
-        val viewMaxHeight = maxHeight
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                ReplayKey(state = state, edge = key)
-                PauseKey(state = state, edge = key)
-            }
-            ScoreDisplay(
-                state = state,
+    layout.header?.let { header ->
+        PlateBox(rect = header) {
+            val key = (maxHeight * 0.5f).coerceIn(36.dp, 52.dp)
+            val viewMaxHeight = maxHeight
+            Row(
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-                showTexts = viewMaxHeight > 88.dp
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                CheatLamp(visible = state.settings.cheatsUsed, edge = key)
-                SettingsKey(state = state, edge = key)
+                    .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ReplayKey(state = state, edge = key)
+                    PauseKey(state = state, edge = key)
+                }
+                if (state.hasHudText) {
+                    ScoreDisplay(
+                        state = state,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
+                        showTexts = viewMaxHeight > 88.dp
+                    )
+                } else {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CheatLamp(visible = state.settings.cheatsUsed, edge = key)
+                    SettingsKey(state = state, edge = key)
+                }
             }
         }
     }
-
     layout.deck?.let { deck ->
         PlateBox(rect = deck) {
             val dome = minOf(maxHeight.value * 0.5f, maxWidth.value * 0.26f, MAX_DOME_DP).dp

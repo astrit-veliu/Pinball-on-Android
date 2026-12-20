@@ -1,5 +1,8 @@
 package com.fexed.spacecadetpinball.domain
 
+import com.fexed.spacecadetpinball.domain.model.GameSettings
+import com.fexed.spacecadetpinball.domain.repository.SettingsRepository
+import com.fexed.spacecadetpinball.domain.usecase.PostHighScoreUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.junit.Assert.assertEquals

@@ -144,9 +144,8 @@ fun DrawScope.drawScreenEdge() {
     )
 }
 
-fun DrawScope.drawBezel(playfield: Rect) {
+fun DrawScope.drawBezel(playfield: Rect, bezel: Float) {
     if (playfield.isEmpty) return
-    val bezel = CabinetMetrics.Bezel.toPx()
     clipRect(
         left = playfield.left,
         top = playfield.top,
@@ -172,7 +171,7 @@ fun DrawScope.drawBezel(playfield: Rect) {
     }
 }
 
-fun Modifier.cabinetBackground(layout: CabinetLayout): Modifier = drawWithCache {
+fun Modifier.cabinetBackground(layout: CabinetLayout, showBorder: Boolean): Modifier = drawWithCache {
     val playfield = layout.playfield
     val surface = Brush.verticalGradient(colors = listOf(CabinetTop, CabinetBottom), endY = size.height)
     onDrawBehind {
@@ -185,10 +184,10 @@ fun Modifier.cabinetBackground(layout: CabinetLayout): Modifier = drawWithCache 
         ) {
             drawRect(brush = surface)
             drawPinstripes()
-            drawRivets()
+            if (showBorder) drawRivets()
             layout.plates.forEach { plate -> drawPlate(plate = plate, playfield = playfield) }
-            drawScreenEdge()
+            if (showBorder) drawScreenEdge()
         }
-        drawBezel(playfield)
+        drawBezel(playfield = playfield, bezel = (if (showBorder) CabinetMetrics.Bezel else CabinetMetrics.BezelSlim).toPx())
     }
 }

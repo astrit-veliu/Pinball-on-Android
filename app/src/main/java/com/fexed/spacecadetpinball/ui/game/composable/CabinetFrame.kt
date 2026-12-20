@@ -11,9 +11,9 @@ import com.fexed.spacecadetpinball.ui.game.model.CabinetLayout
 internal fun CabinetFrame(
     layout: CabinetLayout,
     animateLights: Boolean,
-    showLedBorder: Boolean = true,
+    showBorder: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
-    Spacer(modifier = modifier.fillMaxSize().cabinetBackground(layout))
-    if (showLedBorder && !layout.playfield.isEmpty) LedRing(playfield = layout.playfield, animate = animateLights, modifier = modifier)
+    Spacer(modifier = modifier.fillMaxSize().cabinetBackground(layout = layout, showBorder = showBorder))
+    if (showBorder && !layout.playfield.isEmpty) LedRing(playfield = layout.playfield, animate = animateLights, modifier = modifier)
 }

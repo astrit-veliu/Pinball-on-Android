@@ -9,6 +9,7 @@ interface GameHost {
     fun readCheatsUsed(): Boolean
 
     fun readViewportAspect(): Float
+    fun readBoardFraction(): Float
 
     fun applyPaused(paused: Boolean)
 }
