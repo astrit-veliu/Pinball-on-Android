@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+// the loop stops on its own while the screen is not resumed
 import androidx.lifecycle.repeatOnLifecycle
 import com.fexed.spacecadetpinball.ui.game.CabinetMetrics
 import com.fexed.spacecadetpinball.ui.game.draw.ChasePattern
@@ -32,7 +33,6 @@ fun LedRing(playfield: Rect, animate: Boolean, modifier: Modifier) {
 
     LaunchedEffect(animate, lifecycle) {
         if (!animate) return@LaunchedEffect
-        // Stops by itself while the screen is not resumed (no background work).
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (true) {
                 delay(LED_STEP_MS)

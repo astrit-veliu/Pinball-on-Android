@@ -10,12 +10,6 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Copies the game data bundled in the APK assets to [Context.getFilesDir], where the native code
- * expects plain files. Runs again whenever the app version changes, so updated assets are never
- * left stale. Each file is written to a temp file first, so an interrupted copy can't leave a
- * truncated data file behind.
- */
 @Singleton
 class AssetInstaller @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -33,6 +27,7 @@ class AssetInstaller @Inject constructor(
     }.onFailure { Log.e(TAG, "Unable to install game assets", it) }
 
     private fun copyAsset(assets: AssetManager, name: String, targetDir: File) {
+        // write to a temp file and rename, so an interrupted copy leaves nothing half written
         val temp = File(targetDir, "$name.tmp")
         try {
             assets.open(name).use { input -> temp.outputStream().use { output -> input.copyTo(output, BUFFER_SIZE) } }

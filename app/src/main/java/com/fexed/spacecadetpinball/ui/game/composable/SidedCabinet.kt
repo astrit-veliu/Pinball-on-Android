@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,6 +28,7 @@ internal fun SidedCabinet(layout: CabinetLayout.Sided, state: CabinetState) {
     PlateBox(rect = layout.left) {
         val viewMaxWidth = maxWidth
         val dome = minOf(viewMaxWidth.value * 0.62f, maxHeight.value * 0.28f, MAX_DOME_DP).dp
+        // alone: this panel also carries the system keys and the third nudge key
         val alone = layout.right == null
         val smallKey = ((viewMaxWidth - 24.dp - 12.dp) / 3f).coerceIn(32.dp, 44.dp)
         val nudge = if (alone) smallKey else (dome * 0.46f).coerceAtLeast(40.dp)
@@ -42,6 +44,7 @@ internal fun SidedCabinet(layout: CabinetLayout.Sided, state: CabinetState) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                // floating mode: score and system keys float over the table instead
                 if (state.settings.stickyTopBar) {
                     ScoreDisplay(
                         state = state,

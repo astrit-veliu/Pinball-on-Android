@@ -17,7 +17,6 @@ class LeaderboardViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val getRanking: GetRankingUseCase,
 ) : ViewModel() {
-
     val isCheatBoard: Boolean = savedStateHandle[ARG_CHEAT] ?: false
 
     private val state = MutableStateFlow<LeaderboardUiState>(LeaderboardUiState.Loading)

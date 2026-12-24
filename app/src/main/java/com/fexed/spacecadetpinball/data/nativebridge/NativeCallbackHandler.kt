@@ -1,7 +1,6 @@
 package com.fexed.spacecadetpinball.data.nativebridge
 
 interface NativeCallbackHandler {
-
     fun onStateChanged(state: Int)
 
     fun onBallInPlungerChanged(inPlunger: Boolean)

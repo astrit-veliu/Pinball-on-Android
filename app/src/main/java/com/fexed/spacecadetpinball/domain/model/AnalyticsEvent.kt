@@ -1,7 +1,6 @@
 package com.fexed.spacecadetpinball.domain.model
 
 sealed interface AnalyticsEvent {
-
     data object AppOpen : AnalyticsEvent
 
     data object LevelStart : AnalyticsEvent

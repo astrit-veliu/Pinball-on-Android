@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import com.fexed.spacecadetpinball.ui.theme.Arcade
 import com.fexed.spacecadetpinball.ui.theme.PanelShape
 
-/** Synthwave backdrop: gradient sky, perspective grid and scanlines. Drawn once, cached. */
 fun Modifier.arcadeBackdrop(): Modifier = drawWithCache {
     val sky = Brush.verticalGradient(colors = listOf(Arcade.Void, Arcade.Cabinet), endY = size.height)
     val horizon = size.height * 0.64f
@@ -58,7 +57,6 @@ fun Modifier.arcadeBackdrop(): Modifier = drawWithCache {
     }
 }
 
-/** Raised cabinet panel with a glowing neon border. */
 fun Modifier.arcadePanel(accent: Color = Arcade.Cyan): Modifier = this
     .drawBehind {
         drawRoundRect(

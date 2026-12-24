@@ -7,7 +7,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GetRankingUseCaseTest {
-
     private fun entry(uid: String, normal: Int, cheat: Int = 0) = LeaderboardEntry(
         username = uid,
         uid = uid,

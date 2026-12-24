@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
 interface GameSession {
-
     val hud: StateFlow<GameHud>
 
     val ready: StateFlow<Boolean>

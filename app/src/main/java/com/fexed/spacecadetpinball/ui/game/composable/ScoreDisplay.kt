@@ -118,6 +118,5 @@ internal fun ScoreDisplay(state: CabinetState, modifier: Modifier = Modifier, sh
 private const val SCORE_DIGITS = 9
 private const val MONO_CHAR_WIDTH = 0.62f
 
-/** True when at least one of score, balls or mission is enabled in settings. */
 internal val CabinetState.hasHudText: Boolean
     get() = settings.showScore || settings.showBalls || settings.showMission

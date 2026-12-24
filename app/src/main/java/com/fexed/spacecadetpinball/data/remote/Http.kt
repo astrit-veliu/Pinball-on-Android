@@ -31,7 +31,7 @@ internal object Http {
                 } catch (error: HttpException) {
                     if (!error.isRetryable) throw error
                 } catch (_: IOException) {
-                    // transient network failure: retry below
+                    // network error, try again
                 }
                 delay(backoffMs.milliseconds)
                 backoffMs *= 2

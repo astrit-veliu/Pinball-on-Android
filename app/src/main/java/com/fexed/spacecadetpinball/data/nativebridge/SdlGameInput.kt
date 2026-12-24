@@ -9,12 +9,10 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import org.libsdl.app.SDLActivity
 
-/** Feeds key events to the game through SDL. Input is dropped until the game is ready. */
 @Singleton
 class SdlGameInput @Inject constructor(
     private val session: GameSession,
 ) : GameInput {
-
     override fun press(key: GameKey) = send(keyCode = key.toKeyCode(), down = true)
 
     override fun release(key: GameKey) = send(keyCode = key.toKeyCode(), down = false)

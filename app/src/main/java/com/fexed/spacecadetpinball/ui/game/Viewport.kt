@@ -9,7 +9,6 @@ import com.fexed.spacecadetpinball.ui.game.model.CabinetLayout
 import com.fexed.spacecadetpinball.ui.game.model.CabinetOptions
 import com.fexed.spacecadetpinball.ui.util.px
 
-
 internal object CabinetMetrics {
     val Bezel = 16.dp
 
@@ -26,7 +25,6 @@ internal object CabinetMetrics {
     const val HeaderFraction = 0.09f
     const val HeaderShareOfSlack = 0.3f
 }
-
 
 internal fun fitAspect(maxWidth: Float, maxHeight: Float, aspect: Float): Size? {
     if (maxWidth <= 0f || maxHeight <= 0f || aspect <= 0f) return null
@@ -69,6 +67,7 @@ internal fun planCabinet(
             val size = Size(available.width.px(), available.height.px())
             val left = ((width - size.width) / 2f).px()
             if (options.showDeck) {
+                // spare height above the playfield goes to the header, the rest to the deck
                 val top = topReserve + (slack * CabinetMetrics.HeaderShareOfSlack)
                     .coerceIn(0f, CabinetMetrics.HeaderExtraMax.toPx()) + bezel
                 val playfield = Rect(offset = Offset(left, top.px()), size = size)
@@ -78,6 +77,7 @@ internal fun planCabinet(
                     deck = Rect(0f, playfield.bottom + bezel, width, height),
                 )
             } else {
+                // no deck: centre the playfield below the header
                 val playfield = Rect(offset = Offset(left, (topReserve + bezel + slack / 2f).px()), size = size)
                 CabinetLayout.Stacked(
                     playfield = playfield,
@@ -88,6 +88,7 @@ internal fun planCabinet(
         }
 
         val sided = run {
+            // a lone left panel needs more room only when it carries the system keys
             val leftMin = if (options.showSidePanel || !options.showTopBar) CabinetMetrics.SideMin else CabinetMetrics.LeftOnlyMin
             val regionLeft = leftMin.toPx() + bezel
             val regionRight = width - if (options.showSidePanel) CabinetMetrics.SideMin.toPx() + bezel else rail + bezel

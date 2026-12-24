@@ -11,7 +11,6 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 
-/** Use cases that need the application scope are assembled here, keeping the domain DI-agnostic. */
 @Module
 @InstallIn(SingletonComponent::class)
 object UseCaseModule {

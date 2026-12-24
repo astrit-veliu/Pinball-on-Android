@@ -133,9 +133,7 @@ include_directories(
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/SDL)
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/SDL_mixer)
 
-# SDL 2.0.22 builds with -Werror=declaration-after-statement, which the NDK 28 clang rejects
-# (also in the NDK's own cpu-features.c that SDL compiles). Keep it a warning; target options
-# come after SDL's directory-level flags, so this one wins.
+# SDL 2.0.22 sets -Werror=declaration-after-statement, which NDK 28 rejects; keep it a warning
 foreach(sdl_target SDL2 SDL2_mixer)
     if(TARGET ${sdl_target})
         target_compile_options(${sdl_target} PRIVATE
@@ -143,7 +141,7 @@ foreach(sdl_target SDL2 SDL2_mixer)
     endif()
 endforeach()
 
-# NDK r28 removed ALooper_pollAll from the usable API; see compat/ndk_looper_compat.h.
+# NDK 28 marks ALooper_pollAll unavailable, see compat/ndk_looper_compat.h
 if(TARGET SDL2)
     target_compile_options(SDL2 PRIVATE
             "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/compat/ndk_looper_compat.h")

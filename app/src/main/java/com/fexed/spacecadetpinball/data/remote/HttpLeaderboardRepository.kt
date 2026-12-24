@@ -20,7 +20,6 @@ import org.json.JSONObject
 
 @Singleton
 class HttpLeaderboardRepository @Inject constructor() : LeaderboardRepository {
-
     private val publicKey: PublicKey by lazy {
         val encoded = Base64.decode(BuildConfig.LEADERBOARD_PUBLIC_KEY, Base64.DEFAULT)
         KeyFactory.getInstance(KEY_ALGORITHM).generatePublic(X509EncodedKeySpec(encoded))

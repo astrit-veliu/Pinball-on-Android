@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class GameViewportTest {
-
     @Test
     fun `board aspect is the table aspect scaled by the board's share`() {
         val viewport = GameViewport(tableAspect = 1.5f, boardFraction = 0.6f)

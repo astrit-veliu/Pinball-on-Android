@@ -36,7 +36,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-/** Presentation state and actions for the game screen. Business rules live in use cases. */
 @HiltViewModel
 class GameViewModel @Inject constructor(
     private val session: GameSession,
@@ -47,7 +46,6 @@ class GameViewModel @Inject constructor(
     private val startNewGame: StartNewGameUseCase,
     observeAudioState: ObserveAudioStateUseCase,
 ) : ViewModel(), CabinetActions {
-
     val hud: StateFlow<GameHud> = session.hud
     val settings: StateFlow<GameSettings> = settingsRepository.settings
     val viewport: StateFlow<GameViewport?> = session.viewport
@@ -63,10 +61,7 @@ class GameViewModel @Inject constructor(
 
     private val plungerButtonVisible = MutableStateFlow(true)
 
-    /**
-     * Full-screen plunger touch area: shown while the ball waits in the plunger, if enabled or if
-     * the cabinet currently has no plunger button to use instead.
-     */
+    // with no plunger button on screen a touch anywhere launches the ball
     val plungerOverlayVisible: StateFlow<Boolean> = combine(
         hud.map { it.ballInPlunger },
         settings.map { it.fullScreenPlunger },
@@ -121,7 +116,6 @@ class GameViewModel @Inject constructor(
         }
     }
 
-    /** If the ball stays in the plunger, hint how to launch it (cancelled when it leaves). */
     private fun observePlunger() {
         viewModelScope.launch {
             plungerOverlayVisible.collectLatestVisible {

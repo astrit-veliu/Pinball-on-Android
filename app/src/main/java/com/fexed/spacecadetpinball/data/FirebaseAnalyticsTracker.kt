@@ -13,7 +13,6 @@ import javax.inject.Singleton
 class FirebaseAnalyticsTracker @Inject constructor(
     @ApplicationContext context: Context,
 ) : Analytics {
-
     private val firebase = FirebaseAnalytics.getInstance(context)
 
     override fun log(event: AnalyticsEvent) {

@@ -8,7 +8,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Pushes the localized texts and the player's name into the native game's string table. */
 @Singleton
 class NativeTextSync @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -24,7 +23,7 @@ class NativeTextSync @Inject constructor(
     }
 
     private companion object {
-        /** Id of the "player name" slot in the game's string table (see pinball::set_rc_string). */
+        // id of the player name in the game string table
         const val PLAYER_NAME_STRING_ID = 26
     }
 }

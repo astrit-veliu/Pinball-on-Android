@@ -15,7 +15,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.dp
 import com.fexed.spacecadetpinball.ui.game.model.CabinetState
 
-
 @Composable
 internal fun FloatingHud(playfield: Rect, state: CabinetState) {
     PlateBox(rect = playfield) {

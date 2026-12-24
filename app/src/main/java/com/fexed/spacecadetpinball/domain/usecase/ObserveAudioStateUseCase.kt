@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-/** Music plays only while the game is in the foreground and not paused. */
 class ObserveAudioStateUseCase @Inject constructor(
     private val settingsRepository: SettingsRepository,
 ) {

@@ -26,7 +26,6 @@ class SettingsViewModel @Inject constructor(
     private val uploadScore: UploadScoreUseCase,
     private val input: GameInput,
 ) : ViewModel() {
-
     val settings: StateFlow<GameSettings> = settingsRepository.settings
     val appInfo: AppInfo = appInfoProvider.appInfo
 
@@ -34,14 +33,13 @@ class SettingsViewModel @Inject constructor(
     val update: StateFlow<UpdateStatus> = updateState.asStateFlow()
 
     init {
-        // Keep the leaderboard entry fresh whenever settings are opened.
+        // refresh the leaderboard entry whenever settings open
         viewModelScope.launch { uploadScore() }
         viewModelScope.launch { updateState.value = checkForUpdate() }
     }
 
     fun edit(transform: (GameSettings) -> GameSettings) = settingsRepository.edit(transform)
 
-    /** Turning the full-screen plunger off makes the game show the bottom plunger panel next time. */
     fun setFullScreenPlunger(enabled: Boolean) = settingsRepository.edit { current ->
         current.copy(
             fullScreenPlunger = enabled,

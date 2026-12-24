@@ -10,7 +10,6 @@ import org.json.JSONObject
 
 @Singleton
 class GithubReleaseRepository @Inject constructor() : ReleaseRepository {
-
     override suspend fun latest(): Result<ReleaseInfo> = suspendRunCatching {
         val release = JSONObject(Http.get(BuildConfig.RELEASES_URL))
         ReleaseInfo(

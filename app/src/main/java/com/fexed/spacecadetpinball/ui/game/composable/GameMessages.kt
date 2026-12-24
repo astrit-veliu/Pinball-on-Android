@@ -12,7 +12,6 @@ import com.fexed.spacecadetpinball.R
 import com.fexed.spacecadetpinball.ui.game.model.GameMessage
 import kotlinx.coroutines.flow.Flow
 
-/** Shows one-shot game messages as toasts, with texts resolved from the current configuration. */
 @Composable
 internal fun GameMessages(messages: Flow<GameMessage>) {
     val context = LocalContext.current

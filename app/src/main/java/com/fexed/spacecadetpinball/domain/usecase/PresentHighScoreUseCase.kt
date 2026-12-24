@@ -5,10 +5,6 @@ import com.fexed.spacecadetpinball.domain.repository.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/**
- * Handles a score presented by the game: stores it synchronously (the native layer asks for the
- * stored value right afterwards), announces it, and uploads it in the background.
- */
 class PresentHighScoreUseCase(
     private val postHighScore: PostHighScoreUseCase,
     private val uploadScore: UploadScoreUseCase,
@@ -16,6 +12,7 @@ class PresentHighScoreUseCase(
     private val scope: CoroutineScope,
 ) {
     operator fun invoke(score: Int, publish: (GameEvent) -> Unit) {
+        // stored right away, the native side reads the high score back immediately
         val personalBest = postHighScore(score)
         publish(GameEvent.HighScorePresented(score = score, isPersonalBest = personalBest))
 

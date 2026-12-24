@@ -21,7 +21,6 @@ class GetRankingUseCase @Inject constructor(
         }
 }
 
-/** Ranks players by the board's score (highest first), dropping those without a score. */
 fun buildRanking(entries: List<LeaderboardEntry>, cheatBoard: Boolean, currentUserId: String): Ranking {
     val players = entries
         .map { it to if (cheatBoard) it.cheatScore else it.normalScore }

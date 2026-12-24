@@ -11,10 +11,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import com.fexed.spacecadetpinball.domain.model.GameKey
 import com.fexed.spacecadetpinball.ui.game.model.CabinetActions
 
-/**
- * Holds [key] down for as long as a finger stays on the element. The release is in a `finally`
- * block, so cancelled gestures and removal from composition can never leave a key stuck.
- */
+// the release sits in finally so a cancelled gesture cannot leave the key held
 @Composable
 internal fun Modifier.holdKey(
     key: GameKey,

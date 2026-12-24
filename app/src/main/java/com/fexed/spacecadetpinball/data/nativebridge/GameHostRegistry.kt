@@ -6,10 +6,8 @@ import java.util.concurrent.CopyOnWriteArrayList
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Holds the screen currently hosting the native game, for the data-layer collaborators. */
 @Singleton
 class GameHostRegistry @Inject constructor() : GameHostBinder {
-
     @Volatile
     var host: GameHost? = null
         private set

@@ -3,7 +3,6 @@ package com.fexed.spacecadetpinball
 import android.util.Log
 import com.fexed.spacecadetpinball.data.nativebridge.NativeCallbacks
 
-
 object JNIEntryPoint {
     private const val TAG = "JNIEntryPoint"
 

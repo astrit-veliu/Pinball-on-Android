@@ -8,7 +8,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PostHighScoreUseCaseTest {
-
     @Test
     fun `higher score becomes personal best and is stored`() {
         val settings = FakeSettingsRepository(GameSettings(highScore = 1))

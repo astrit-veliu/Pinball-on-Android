@@ -144,6 +144,7 @@ Java_com_fexed_spacecadetpinball_MainActivity_checkCheatsUsed(JNIEnv *env, jobje
     return control::check_cheats();
 }
 
+// table aspect (width / height) as the game scales it, 0 while unknown
 extern "C"
 JNIEXPORT jfloat JNICALL
 Java_com_fexed_spacecadetpinball_MainActivity_getViewportAspect(JNIEnv *env, jobject thiz) {
@@ -152,6 +153,7 @@ Java_com_fexed_spacecadetpinball_MainActivity_getViewportAspect(JNIEnv *env, job
     return static_cast<jfloat>(table.TableWidth) / static_cast<jfloat>(table.TableHeight);
 }
 
+// share (0..1) of the rendered screen that is the table, the rest is the game's own sidebar; 0 while unknown
 extern "C"
 JNIEXPORT jfloat JNICALL
 Java_com_fexed_spacecadetpinball_MainActivity_getBoardFraction(JNIEnv *env, jobject thiz) {

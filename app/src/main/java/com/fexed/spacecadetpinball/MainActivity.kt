@@ -30,13 +30,11 @@ import org.libsdl.app.SDLActivity
 
 @AndroidEntryPoint
 class MainActivity : SDLActivity(), GameHost {
-
     @Inject lateinit var hostBinder: GameHostBinder
     @Inject lateinit var gameAssets: GameAssets
 
     private val viewModel: GameViewModel by viewModels()
 
-    /** Sizes the SDL surface to the playfield the cabinet reserves. */
     private val surfacePlacer by lazy { GameSurfacePlacer(container = mLayout) }
     private var gameStarted = false
 

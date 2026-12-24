@@ -7,13 +7,12 @@ import javax.inject.Inject
 
 @HiltAndroidApp
 class PinballApp : Application() {
-
     @Inject
     lateinit var startup: AppStartup
 
     override fun onCreate() {
         super.onCreate()
-        // Native callbacks may arrive as soon as the game thread starts.
+        // callbacks can arrive as soon as the game thread starts
         startup.run()
     }
 }

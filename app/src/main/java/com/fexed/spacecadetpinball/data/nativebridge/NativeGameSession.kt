@@ -21,10 +21,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/**
- * Receives the native game's callbacks (always on the native thread) and turns them into
- * thread-safe state and events. It makes no business decisions: those live in use cases.
- */
+// callbacks arrive on the native game thread
 @Singleton
 class NativeGameSession @Inject constructor(
     private val registry: GameHostRegistry,
@@ -32,7 +29,6 @@ class NativeGameSession @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val presentHighScore: PresentHighScoreUseCase,
 ) : GameSession, NativeCallbackHandler {
-
     private val hudState = MutableStateFlow(GameHud())
     private val readyState = MutableStateFlow(false)
     private val viewportState = MutableStateFlow<GameViewport?>(null)
@@ -46,7 +42,7 @@ class NativeGameSession @Inject constructor(
     override val gamesInSession: Int get() = gameCount.get()
 
     init {
-        // A newly attached host means a new native game: forget the previous one's state.
+        // a new host means a new native game
         registry.doOnBind {
             readyState.value = false
             hudState.value = GameHud()

@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/** Keeps the native game's volume equal to the volume setting once the game is running. */
 @Singleton
 class GameVolumeSync @Inject constructor(
     private val registry: GameHostRegistry,

@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.asStateFlow
 class SharedPrefsSettingsRepository @Inject constructor(
     @ApplicationContext context: Context,
 ) : SettingsRepository {
-
     private val prefs: SharedPreferences = context.getSharedPreferences(context.packageName, Context.MODE_PRIVATE)
     private val state = MutableStateFlow(readAll())
     private val lock = Any()

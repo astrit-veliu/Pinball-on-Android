@@ -10,7 +10,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ViewportTest {
-
     private val gameAspect = 600f / 416f
     private val density = Density(density = 1f)
 

@@ -9,7 +9,6 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/** Composition root work done once per process: connects the native game to the app. */
 @Singleton
 class AppStartup @Inject constructor(
     private val session: NativeGameSession,

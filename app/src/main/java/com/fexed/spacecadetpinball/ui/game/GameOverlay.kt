@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,15 +55,15 @@ fun GameOverlay(
         val container =
             Size(width = constraints.maxWidth.toFloat(), height = constraints.maxHeight.toFloat())
 
+        // no viewport reported means the game stretches, so use the screen shape
         val effectiveViewport = viewport
             ?: if (ready && container.height > 0f) {
                 GameViewport(tableAspect = container.width / container.height, boardFraction = 1f)
             } else {
                 null
             }
-
-        val shownViewport =
-            effectiveViewport?.let { if (settings.boardOnly) it else it.copy(boardFraction = 1f) }
+        // without "table only" the game screen is shown whole
+        val shownViewport = effectiveViewport?.let { if (settings.boardOnly) it else it.copy(boardFraction = 1f) }
         val boardAspect = shownViewport?.boardAspect
         val boardFraction = shownViewport?.boardFraction ?: 1f
         val options = CabinetOptions(
@@ -72,28 +73,17 @@ fun GameOverlay(
             showTopBar = settings.stickyTopBar,
         )
         val layout = remember(container, boardAspect, density, options) {
-            planCabinet(
-                container = container,
-                aspect = boardAspect,
-                density = density,
-                options = options
-            )
+            planCabinet(container = container, aspect = boardAspect, density = density, options = options)
         }
+        // no plunger button on screen: a touch anywhere launches the ball
         val plungerButtonVisible = when (layout) {
             CabinetLayout.Booting -> false
             is CabinetLayout.Stacked -> layout.deck != null
             is CabinetLayout.Sided -> layout.right != null
             is CabinetLayout.Compact -> true
         }
-        LaunchedEffect(plungerButtonVisible) {
-            viewModel.setPlungerButtonVisible(
-                plungerButtonVisible
-            )
-        }
-        LaunchedEffect(
-            layout.playfield,
-            boardFraction
-        ) { currentOnPlayfieldChanged(layout.playfield, boardFraction) }
+        LaunchedEffect(plungerButtonVisible) { viewModel.setPlungerButtonVisible(plungerButtonVisible) }
+        LaunchedEffect(layout.playfield, boardFraction) { currentOnPlayfieldChanged(layout.playfield, boardFraction) }
 
         var leftHeld by remember { mutableStateOf(false) }
         var rightHeld by remember { mutableStateOf(false) }

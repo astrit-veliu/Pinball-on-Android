@@ -10,7 +10,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class CheckForUpdateUseCaseTest {
-
     private val appInfo = object : AppInfoProvider {
         override val appInfo = AppInfo("2.5", 13, "releases", "developer")
     }

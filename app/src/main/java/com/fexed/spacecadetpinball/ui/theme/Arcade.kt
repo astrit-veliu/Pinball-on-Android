@@ -5,7 +5,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 
-/** Palette shared by the cabinet frame, the HUD and every screen. */
 object Arcade {
     val Void = Color(0xFF07060F)
     val Cabinet = Color(0xFF110E26)

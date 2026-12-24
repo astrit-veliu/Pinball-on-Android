@@ -12,7 +12,6 @@ import com.fexed.spacecadetpinball.ui.settings.SettingsConstants.ROUTE_LEADERBOA
 import com.fexed.spacecadetpinball.ui.settings.SettingsConstants.ROUTE_SETTINGS
 import com.fexed.spacecadetpinball.ui.settings.SettingsScreen
 
-
 @Composable
 fun SettingsNavHost(onClose: () -> Unit) {
     val navController = rememberNavController()

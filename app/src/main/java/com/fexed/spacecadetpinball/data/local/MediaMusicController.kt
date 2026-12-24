@@ -12,7 +12,6 @@ import javax.inject.Singleton
 class MediaMusicController @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : MusicController {
-
     private var player: MediaPlayer? = null
     private var prepared = false
     private var wantPlaying = false
