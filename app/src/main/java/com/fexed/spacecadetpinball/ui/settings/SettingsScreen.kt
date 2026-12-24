@@ -70,10 +70,9 @@ fun SettingsScreen(
         }
 
         ArcadeCard(accent = Arcade.Magenta) {
-            ToggleRow(R.string.boardonly, settings.boardOnly, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(boardOnly = enabled) } }
+            ToggleRow(R.string.showgamepanel, settings.showGamePanel, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(showGamePanel = enabled) } }
             ToggleRow(R.string.stickytopbar, settings.stickyTopBar, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(stickyTopBar = enabled) } }
             ToggleRow(R.string.showcontroldeck, settings.showControlDeck, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(showControlDeck = enabled) } }
-            ToggleRow(R.string.showsidepanel, settings.showSidePanel, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(showSidePanel = enabled) } }
             ToggleRow(R.string.showledborder, settings.showLedBorder, accent = Arcade.Magenta) { enabled -> viewModel.edit { it.copy(showLedBorder = enabled) } }
         }
 

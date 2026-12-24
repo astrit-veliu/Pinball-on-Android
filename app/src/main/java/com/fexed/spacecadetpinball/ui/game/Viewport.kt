@@ -20,7 +20,6 @@ internal object CabinetMetrics {
     val DeckMin = 150.dp
     val SideMin = 112.dp
 
-    val LeftOnlyMin = 148.dp
     val PlayfieldMin = 120.dp
     const val HeaderFraction = 0.09f
     const val HeaderShareOfSlack = 0.3f
@@ -88,28 +87,21 @@ internal fun planCabinet(
         }
 
         val sided = run {
-            // a lone left panel needs more room only when it carries the system keys
-            val leftMin = if (options.showSidePanel || !options.showTopBar) CabinetMetrics.SideMin else CabinetMetrics.LeftOnlyMin
-            val regionLeft = leftMin.toPx() + bezel
-            val regionRight = width - if (options.showSidePanel) CabinetMetrics.SideMin.toPx() + bezel else rail + bezel
             val available = fitAspect(
-                maxWidth = regionRight - regionLeft,
+                maxWidth = width - 2f * CabinetMetrics.SideMin.toPx() - 2f * bezel,
                 maxHeight = height - 2f * (rail + bezel),
                 aspect = aspect,
             )?.takeIf { it.width >= minPlayfieldWidth } ?: return@run null
 
             val size = Size(available.width.px(), available.height.px())
             val playfield = Rect(
-                offset = Offset(
-                    (regionLeft + (regionRight - regionLeft - size.width) / 2f).px(),
-                    ((height - size.height) / 2f).px(),
-                ),
+                offset = Offset(((width - size.width) / 2f).px(), ((height - size.height) / 2f).px()),
                 size = size,
             )
             CabinetLayout.Sided(
                 playfield = playfield,
                 left = Rect(0f, 0f, playfield.left - bezel, height),
-                right = if (options.showSidePanel) Rect(playfield.right + bezel, 0f, width, height) else null,
+                right = Rect(playfield.right + bezel, 0f, width, height),
             )
         }
 

@@ -209,11 +209,15 @@ public class SDLActivity extends ComponentActivity implements View.OnSystemUiVis
 
     public static volatile float surfaceWidthScale = 1f;
 
-    public static void setSurfaceWidthScale(float scale) {
+    public static boolean setSurfaceWidthScale(float scale) {
         if (scale <= 0f || scale == surfaceWidthScale) {
-            return;
+            return false;
         }
         surfaceWidthScale = scale;
+        return true;
+    }
+
+    public static void reapplySurfaceWidthScale() {
         SDLSurface surface = mSurface;
         if (surface != null) {
             surface.applyWidthScale();

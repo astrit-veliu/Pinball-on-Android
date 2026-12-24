@@ -48,9 +48,8 @@ class SharedPrefsSettingsRepository @Inject constructor(
             tiltButtons = prefs.getBoolean(KEY_TILT_BUTTONS, defaults.tiltButtons),
             customFonts = prefs.getBoolean(KEY_CUSTOM_FONTS, defaults.customFonts),
             showControlDeck = prefs.getBoolean(KEY_SHOW_CONTROL_DECK, defaults.showControlDeck),
-            showSidePanel = prefs.getBoolean(KEY_SHOW_SIDE_PANEL, defaults.showSidePanel),
             showLedBorder = prefs.getBoolean(KEY_SHOW_LED_BORDER, defaults.showLedBorder),
-            boardOnly = prefs.getBoolean(KEY_BOARD_ONLY, defaults.boardOnly),
+            showGamePanel = prefs.getBoolean(KEY_SHOW_GAME_PANEL, defaults.showGamePanel),
             stickyTopBar = prefs.getBoolean(KEY_STICKY_TOP_BAR, defaults.stickyTopBar),
             showScore = prefs.getBoolean(KEY_SHOW_SCORE, defaults.showScore),
             showBalls = prefs.getBoolean(KEY_SHOW_BALLS, defaults.showBalls),
@@ -80,9 +79,8 @@ class SharedPrefsSettingsRepository @Inject constructor(
         if (previous.tiltButtons != next.tiltButtons) putBoolean(KEY_TILT_BUTTONS, next.tiltButtons)
         if (previous.customFonts != next.customFonts) putBoolean(KEY_CUSTOM_FONTS, next.customFonts)
         if (previous.showControlDeck != next.showControlDeck) putBoolean(KEY_SHOW_CONTROL_DECK, next.showControlDeck)
-        if (previous.showSidePanel != next.showSidePanel) putBoolean(KEY_SHOW_SIDE_PANEL, next.showSidePanel)
         if (previous.showLedBorder != next.showLedBorder) putBoolean(KEY_SHOW_LED_BORDER, next.showLedBorder)
-        if (previous.boardOnly != next.boardOnly) putBoolean(KEY_BOARD_ONLY, next.boardOnly)
+        if (previous.showGamePanel != next.showGamePanel) putBoolean(KEY_SHOW_GAME_PANEL, next.showGamePanel)
         if (previous.stickyTopBar != next.stickyTopBar) putBoolean(KEY_STICKY_TOP_BAR, next.stickyTopBar)
         if (previous.showScore != next.showScore) putBoolean(KEY_SHOW_SCORE, next.showScore)
         if (previous.showBalls != next.showBalls) putBoolean(KEY_SHOW_BALLS, next.showBalls)
@@ -103,9 +101,8 @@ class SharedPrefsSettingsRepository @Inject constructor(
         const val KEY_TILT_BUTTONS = "tiltbuttons"
         const val KEY_CUSTOM_FONTS = "customfonts"
         const val KEY_SHOW_CONTROL_DECK = "showcontroldeck"
-        const val KEY_SHOW_SIDE_PANEL = "showsidepanel"
         const val KEY_SHOW_LED_BORDER = "showledborder"
-        const val KEY_BOARD_ONLY = "boardonly"
+        const val KEY_SHOW_GAME_PANEL = "showgamepanel"
         const val KEY_STICKY_TOP_BAR = "stickytopbar"
         const val KEY_SHOW_SCORE = "showscore"
         const val KEY_SHOW_BALLS = "showballs"

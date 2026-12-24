@@ -52,9 +52,8 @@
     <string name="newversdl">Доступна новая версия %s - нажмите сюда для загрузки</string>
     <string name="nonewvers">У вас установлена последняя версия</string>
     <string name="showcontroldeck">Нижние кнопки управления</string>
-    <string name="showsidepanel">Правая боковая панель</string>
     <string name="showledborder">Декоративная рамка</string>
-    <string name="boardonly">Только стол (скрыть панель игры)</string>
+    <string name="showgamepanel">Правая панель игры</string>
     <string name="stickytopbar">Закреплённая верхняя панель (выкл.: плавающие кнопки)</string>
     <string name="showscore">Показывать счёт</string>
     <string name="showballs">Показывать шары</string>

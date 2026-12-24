@@ -62,13 +62,12 @@ fun GameOverlay(
             } else {
                 null
             }
-        // without "table only" the game screen is shown whole
-        val shownViewport = effectiveViewport?.let { if (settings.boardOnly) it else it.copy(boardFraction = 1f) }
+        // with the game panel on, its whole screen is shown
+        val shownViewport = effectiveViewport?.let { if (settings.showGamePanel) it.copy(boardFraction = 1f) else it }
         val boardAspect = shownViewport?.boardAspect
         val boardFraction = shownViewport?.boardFraction ?: 1f
         val options = CabinetOptions(
             showDeck = settings.showControlDeck,
-            showSidePanel = settings.showSidePanel,
             showBorder = settings.showLedBorder,
             showTopBar = settings.stickyTopBar,
         )
@@ -79,7 +78,7 @@ fun GameOverlay(
         val plungerButtonVisible = when (layout) {
             CabinetLayout.Booting -> false
             is CabinetLayout.Stacked -> layout.deck != null
-            is CabinetLayout.Sided -> layout.right != null
+            is CabinetLayout.Sided -> true
             is CabinetLayout.Compact -> true
         }
         LaunchedEffect(plungerButtonVisible) { viewModel.setPlungerButtonVisible(plungerButtonVisible) }
